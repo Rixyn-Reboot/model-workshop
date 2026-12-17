@@ -128,13 +128,13 @@ hairstyle and softens the face.
 
 ### The sizes you can reach
 
-A file stored at full precision - like the one tested here - offers
-one free step: halve the precision, keep every layer intact, save
-half the bytes with almost no error. Below that, cuts remove
-structure, and each cut costs a little more of the character. The
-reachable sizes run 100%, 50%, 35%, 25% and below. There is no
-faithful 60-90% step, and the tool says so instead of pretending.
-Every step's price is shown before you pay it.
+A file stored at full precision - like the one tested here - comes
+with one free step: halve the precision, keep every layer intact,
+save half the bytes with almost no error. Below that, cuts remove
+structure and each cut costs a little more of the character. What you
+can reach: 100%, 50%, 35%, 25% and below. There is no faithful 60-90%
+step, and the tool says so instead of pretending. Every step's price
+is shown before you pay it.
 
 ## Themes, languages and speech
 
