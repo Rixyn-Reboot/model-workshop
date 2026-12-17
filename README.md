@@ -132,8 +132,8 @@ and it says so when you ask instead of guessing.
 
 - Eleven color themes, switchable at any time: Midnight Run
   (the default - dark plum with hot pink and gold), Bubblegum Bliss,
-  Ruby Rapture, Peach Euphoria, 1-UP, Cotton Candy, Black Tie Break,
-  Pearl Jackpot, Lilac Lark and Sapphire Crown in light and dark versions.
+  Ruby Rapture, Peach Euphoria, 1-UP, Cotton Candy, Raven's Gold,
+  Champagne Hour, Lilac Lark and Sapphire Crown in light and dark versions.
 - The color wheel builds your own theme: pick any accent color, choose
   how strong and bright it is, and pick a dark or light base.
 - Ten interface languages: English, Spanish, French, German,

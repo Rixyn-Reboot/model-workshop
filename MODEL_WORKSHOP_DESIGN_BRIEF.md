@@ -91,8 +91,8 @@
   - **Peach Euphoria** (light): coral, bg `#ffdcc4`, accent `#ff6a35`.
   - **1-UP** (dark): deep green, bg `#03130d`, accent `#2ee6a6`, gold metal.
   - **Cotton Candy** (light): sky blue with pink, bg `#cfeeff`, accent `#ff4f9a`, aqua metal.
-  - **Black Tie Break** (dark): black with gold, silver metal, accent `#f0c14b`.
-  - **Pearl Jackpot** (light): champagne and bronze, bg `#efe2c8`, accent `#9a6a12`.
+  - **Raven's Gold** (dark): black with gold, silver metal, accent `#f0c14b`.
+  - **Champagne Hour** (light): champagne and bronze, bg `#efe2c8`, accent `#9a6a12`.
   - **Lilac Lark** (light): violet, bg `#e4d6ff`, accent `#7c3aed`, lavender-silver metal.
   - **Sapphire Crown (Light)**: royal blue, bg `#dce7fb`, accent `#1d4ed8`, gold metal.
   - **Sapphire Crown (Dark)**: royal blue night, bg `#0b1533`, accent `#4f7df2`, same gold metal.
