@@ -44,14 +44,15 @@ short celebration plays at the end.
 
 ## How it was tested
 
-This build was verified on real files and real hardware:
+This build was verified on real files and real hardware, at
+production scale:
 
-- **Results.** One LoRA went 87.7 MB down to 43.8 MB; one LoHa went
-  700.2 MB down to 350.0 MB with a measured 0.43% error.
 - **Verification.** Every output was re-read and engine-verified
-  before it was called a success, and compared side by side against
-  the originals: no discernible change, the only difference spotted
-  a background flower in one section.
+  before it was called a success.
+- **Fidelity.** Measured, not estimated: a 700.2 MB LoHa shrunk to
+  350.0 MB with 0.43% error; side by side against the originals, no
+  discernible change, the only difference spotted a background flower
+  in one section.
 - **Formats.** LoRA and LoHa verified in this build. The engine lists
   LoKr support, but no LoKr file has been verified yet; LoCon is not
   supported.
