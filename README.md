@@ -2,6 +2,15 @@
 
 *Make AI adapters smaller - and show you exactly what it costs.*
 
+```text
+──────────────────  🎨  EXAMPLES, BELOW  ──────────────────
+         real renders at every rung, side by side
+```
+
+> 🟦 🟩 🟨 🟥 🌆
+
+[**↓ jump to the gallery - pictures at every rung**](#seeing-what-a-shrink-costs)
+
 Model Workshop trims AI adapter files and measures, honestly and
 exactly, what each trim takes away. Everything happens on your own
 computer: nothing is uploaded, nothing is phoned home, nothing is
