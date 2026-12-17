@@ -234,6 +234,9 @@ analytics and no telemetry.
 - ModelWorkshop: the engine and the phone-friendly web page
 - mw-a11y-test.mjs, mw-cloudwatch-test.mjs, mw-phone-test.mjs:
   automated tests
+- make-release.ps1: builds the Windows release zip - runs the tests
+  first, rebuilds the exe, refreshes the page embedded in the engine
+  runtime, and verifies the finished zip against the sources
 - MODEL_WORKSHOP_DESIGN_BRIEF.md: the design brief
 
 ## Version 3.3 highlights
@@ -248,6 +251,10 @@ analytics and no telemetry.
   box beside the interface
 - The published release zip was rebuilt and re-published carrying that
   fix, structure-verified against the original
+- Release zips are no longer assembled by hand: make-release.ps1 runs
+  the test suites first, rebuilds the exe, refreshes the page embedded
+  in the engine runtime, and verifies the finished zip against the
+  sources - a stale zip cannot ship quietly
 
 ## Version 3.2 highlights
 
