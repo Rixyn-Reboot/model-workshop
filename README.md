@@ -141,6 +141,32 @@ of its UNet weights were zeros - and renders made from it came out as static.
 The intact copy from ComfyUI-Shared is in use now; the damaged file is kept
 beside it as `illustriousXL_v01_corrupt.bak`.
 
+### The same file at a second seed - and a watercolor panel
+
+Repeating the four-way comparison at seed 777 changes which panel looks
+"wrong", and that is the lesson:
+
+<img src="previews/doha_4panel_seed777.jpg" width="900" alt="Four-panel strip at seed 777 with captions naming the file type: panel 1 no adapter, base model only; panel 2 DoHa (LoHa + DoRA scaling) original, 247 MB, soft watercolor-like bleeding; panels 3 and 4 DoHa 50 percent and 35 percent, crisp, keeping the jeweled circlet and gold collar">
+
+At this seed the full-strength original turns soft and watercolor-like -
+colors bleeding across the hair and straps - while the 50% and 35% files stay
+crisp. At seed 42 the original was crisp but over-ornate and the shrunken
+copies had open eyes. Same file, same settings: the difference is seed luck
+combined with how hard the adapter overshoots.
+
+Overshoot is the key word. A DoHa adds not only fine detail but broad color
+and texture shifts, and at strength 1.0 on a base other than its own (a
+NoobAI-trained file on Illustrious) those broad shifts push too hard. At seed
+777 the overshoot shows up as watercolor bleeding; at seed 42 as extra
+ornamentation. The diagnostic that pins it down - same file, same seed 777,
+strength 0.8 - is crisp again:
+
+<img src="previews/doha_diag_strength08_seed777.jpg" width="420" alt="The same DoHa original at strength 0.8 on seed 777: crisp lines and clean color, no watercolor bleeding">
+
+The shrunken files stay crisp at both seeds because shrinking reduces the
+size of the deltas, so the overshoot shrinks with them. Practical takeaway
+for this file on this base: strength 0.6-0.8 looks best; 1.0 overshoots.
+
 ### The sizes you can reach
 
 The file tested here stores every number at full precision.
