@@ -199,10 +199,12 @@ That opens the browser interface. The Windows desktop app lives in the
 
 ## Using it from your phone
 
-The app shows a QR code. Scan it with your phone's camera while the
-phone shares your Wi-Fi. The phone page is protected by a one-time
-token and is not reachable from the internet. Your files never move to
-the phone; all shrinking happens on the PC, where your files live.
+Phone access is off by default. Open Settings and turn on "Phone
+access (Wi-Fi)" in the Options tab; the app then shows a link and a
+QR code. Scan it with your phone's camera while the phone shares your
+Wi-Fi. The phone page is protected by a one-time token and is not
+reachable from the internet. Your files never move to the phone; all
+shrinking happens on the PC, where your files live.
 
 ## Privacy
 
@@ -221,8 +223,9 @@ analytics and no telemetry.
   started it.
 - Running from source and nothing happens? Check for Python 3.10 or
   newer, and the PyTorch install command above.
-- The phone cannot connect? Make sure both devices share the same
-  Wi-Fi, and generate a fresh QR code.
+- The phone cannot connect? Check that "Phone access (Wi-Fi)" is on,
+  make sure both devices share the same Wi-Fi, and generate a fresh
+  QR code.
 - Shrinking feels slow and you expected a GPU? See "How it was
   tested" above: this build runs on CPU unless a CUDA-capable PyTorch
   is installed.
