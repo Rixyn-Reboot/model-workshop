@@ -45,10 +45,12 @@ short celebration plays at the end. All of it stays on your machine.
 This build was verified on real files, on real hardware, in more than
 one way:
 
-- Real files, real runs. A Grimly LoRA went 87.7 MB down to 43.8 MB.
-  A GodChild LoHa went 700.2 MB down to 350.0 MB with a measured
-  0.43% error. Every output was re-read and engine-verified before it
-  was called a success.
+- Real files, real runs. One LoRA went 87.7 MB down to 43.8 MB, and
+  one LoHa went 700.2 MB down to 350.0 MB with a measured 0.43%
+  error. Every output was re-read and engine-verified before it was
+  called a success. Compared side by side against the originals, the
+  shrunk files showed no discernible change - the only difference
+  spotted was a background flower in one section.
 - Two paths tested. The same jobs ran through the system Python and
   through the self-contained bundle that ships inside the release zip;
   both produced verified, re-checked output.
