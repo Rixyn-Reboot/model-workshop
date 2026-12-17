@@ -130,21 +130,24 @@ and it says so when you ask instead of guessing.
 
 ## Themes, languages and speech
 
-- Seven color themes, switchable at any time: Pink Glam, Midnight Glam
+- Nine color themes, switchable at any time: Pink Glam, Midnight Glam
   (the default - dark plum with hot pink and gold), Ruby Velvet,
-  Peach Fizz, Emerald Salon, Noir Deco and Pearl Deco.
+  Peach Fizz, Emerald Salon, Noir Deco, Pearl Deco, Lilac Dream and
+  Cotton Candy.
+- The color wheel builds your own theme: pick any accent color, choose
+  how strong and bright it is, and pick a dark or light base.
 - Ten interface languages: English, Spanish, French, German,
   Portuguese, Italian, Ukrainian, Japanese, Korean and Chinese. Menus,
   charts and spoken results all follow the choice.
-- Speech: the app can read results aloud using your system's voice.
-  English works offline for everyone, out of the box. Other languages
-  need a one-time offline voice pack - install the voice in Windows
-  Settings under Time & Language, then Speech, and the app picks it up
-  automatically. On a phone it uses the phone's own voice.
+- Speech: the app can read results aloud with your system's voice.
+  English works offline out of the box. Other languages need a one-time
+  voice pack: install the voice in Windows Settings under Time &
+  Language, then Speech, and the app picks it up. On a phone it uses
+  the phone's own voice.
 - Quiet mode: the "No animation" switch turns animations and
   decorations off, and the app also follows the Windows reduced-motion
   setting. The fidelity bulbs and the finish celebration can each be
-  switched off separately.
+  turned off on their own.
 
 ## Settings and screens
 
