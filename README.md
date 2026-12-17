@@ -161,6 +161,12 @@ my choices" keeps your preferences between sessions, and "Copy as
 command line" hands you the same job as a command you can paste
 anywhere.
 
+Closing the desktop window can keep the app alive in the system
+tray instead of exiting: switch "Desktop tray" on in Settings and
+the window just hides - phone access keeps working while it sits
+there - and Quit on the tray icon stops the app and the engine for
+good.
+
 ## Requirements
 
 - Self-contained build: Windows 10 or 11, about 2 GB of free disk
