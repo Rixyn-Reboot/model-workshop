@@ -10,7 +10,7 @@ large, slow to share and slow to load. Model Workshop shrinks them,
 keeps track of exactly what that costs in quality, and lets you pick
 the balance yourself.
 
-Current version: 3.2
+Current version: 3.3
 
 ## What it does
 
@@ -97,6 +97,12 @@ no analytics and no telemetry.
 - mw-a11y-test.mjs, mw-cloudwatch-test.mjs, mw-phone-test.mjs:
   automated tests
 - MODEL_WORKSHOP_DESIGN_BRIEF.md: the design brief
+
+## Version 3.3 highlights
+
+- Self-contained build: Python and PyTorch are bundled inside the app folder
+- Unzip anywhere and run Model Workshop.exe - no setup needed
+- Verified end-to-end: real LoRa and LoHa files shrink correctly
 
 ## Version 3.2 highlights
 
