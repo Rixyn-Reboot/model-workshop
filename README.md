@@ -128,6 +128,17 @@ gone - and at 35% the loss is already visible in the panels above.
 Between 50% and 100% the engine has nothing honest to offer,
 and it says so when you ask instead of guessing.
 
+## What it looks like
+
+The screenshots below were taken from the real desktop app on Windows,
+with the Sapphire Crown Dark theme on: the state right after launch,
+and the state with a real 700 MB LoHa loaded - layer map, fidelity
+curve and the shrink estimate, all live.
+
+![The app right after launch, Sapphire Crown Dark theme](screenshots/app-opened-sapphire-dark.png)
+
+![The app with a real LoHa loaded: layer map, fidelity curve and shrink estimate](screenshots/app-loaded-sapphire-dark.png)
+
 ## Colors, languages and sound
 
 - Eleven color themes, switchable at any time: Midnight Run
