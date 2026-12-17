@@ -44,28 +44,27 @@ short celebration plays at the end.
 
 ## How it was tested
 
-This build was verified on real files, on real hardware, in more than
-one way:
+This build was verified on real files and real hardware:
 
-- Real files, real runs. One LoRA went 87.7 MB down to 43.8 MB, and
-  one LoHa went 700.2 MB down to 350.0 MB with a measured 0.43%
-  error. Every output was re-read and engine-verified before it was
-  called a success. Compared side by side against the originals, the
-  shrunk files showed no discernible change - the only difference
-  spotted was a background flower in one section, for example.
-- Formats verified in this build: LoRA and LoHa. The engine lists LoKr
-  support, but no LoKr file has been verified yet, and LoCon is not
+- **Results.** One LoRA went 87.7 MB down to 43.8 MB; one LoHa went
+  700.2 MB down to 350.0 MB with a measured 0.43% error.
+- **Verification.** Every output was re-read and engine-verified
+  before it was called a success, and compared side by side against
+  the originals: no discernible change, the only difference spotted
+  a background flower in one section.
+- **Formats.** LoRA and LoHa verified in this build. The engine lists
+  LoKr support, but no LoKr file has been verified yet; LoCon is not
   supported.
-- Two paths tested. The same jobs ran through the system Python and
-  through the self-contained bundle that ships inside the release zip;
-  both produced verified, re-checked output.
-- The complete package was launched and exercised end to end: desktop
-  window, engine and phone remote.
-- Automated tests cover accessibility, the phone page, and the
+- **Install paths.** The same jobs ran through the system Python and
+  through the self-contained bundle inside the release zip; both
+  produced verified, re-checked output.
+- **End to end.** The complete package was launched and exercised:
+  desktop window, engine and phone remote.
+- **Automated tests.** Accessibility, the phone page, and the
   guarantee that nothing ever calls home.
-- The engine carries its own checks: GPU-versus-CPU equality,
-  resilience to running out of video memory, and honest reporting of
-  which device is actually being used.
+- **Engine self-checks.** GPU-versus-CPU equality, resilience to
+  running out of video memory, and honest reporting of the device
+  actually in use.
 
 About the hardware, plainly: the PyTorch bundled with this build -
 like the standard Windows install - is a CPU-only build, so every run
