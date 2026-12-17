@@ -134,10 +134,11 @@ as 3.14: half the digits, almost nothing lost in practice, and the
 note half as long. That is why 50% matches the original. Going smaller
 than that removes real parts of the adapter, like cropping a photo:
 the scene still reads, but content is gone - and at 35% that loss is
-already visible in the panels above. So the sizes worth trusting are
-50%, 35% and below; there is no faithful 60-90% option, and the tool
-says so instead of guessing. The app shows the measured cost of each
-option before you save.
+already visible in the panels above. So 50% is the size that keeps the character, and everything below it
+starts removing real content - the panels above show 35% already
+drifting. Between 50% and 100% the engine has nothing honest to offer,
+and it says so when you ask instead of guessing. Each option shows
+its measured cost in the app before you save.
 
 ## Themes, languages and speech
 
