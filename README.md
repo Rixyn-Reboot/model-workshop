@@ -128,13 +128,14 @@ hairstyle and softens the face.
 
 ### The sizes you can reach
 
-A file stored at full precision - like the one tested here - comes
-with one free step: halve the precision, keep every layer intact,
-save half the bytes with almost no error. Below that, cuts remove
-structure and each cut costs a little more of the character. What you
-can reach: 100%, 50%, 35%, 25% and below. There is no faithful 60-90%
-step, and the tool says so instead of pretending. Every step's price
-is shown before you pay it.
+The file tested here stores every number at full 32-bit precision.
+The same numbers at half precision make a file half the size and
+almost no difference - that is why 50% matches the original. Going
+smaller means removing parts of the adapter, and that is where the
+character drifts: 35% is already visible in the panels above. So the
+sizes worth trusting are 50%, 35% and below; there is no faithful
+60-90% option, and the tool says so instead of guessing. The app
+shows the measured cost of each option before you save.
 
 ## Themes, languages and speech
 
