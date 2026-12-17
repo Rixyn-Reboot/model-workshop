@@ -119,10 +119,11 @@ before you commit - and why this page puts pictures next to them.
 Different subject, same story: 50% keeps the whole scene, 35% keeps
 the idea but smooths the weathering and simplifies the overgrowth.
 
-### A portrait, another seed
+### It travels: other faces, other seeds
 
-Seed 42, a darker palette: the two 350 MB panels hold the face and
-hair; the 35% panel re-cuts the hairstyle and softens the face.
+The same pattern repeats on a second character and palette: the two
+350 MB panels hold the face and hair, while the 35% panel re-cuts the
+hairstyle and softens the face.
 
 <img src="previews/portrait_seed42_strip.jpg" width="900" alt="Three-panel strip: the original 700 MB portrait of a dark-haired character, the 50 percent shrink at 350 MB, and the 35 percent shrink at 245 MB; the 35 percent panel changes the hairstyle and softens the face">
 
