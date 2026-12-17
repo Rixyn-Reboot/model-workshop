@@ -76,6 +76,51 @@ PyTorch install does not include. Whenever you are curious,
 `python model_workshop.py --gpu-info` prints exactly what PyTorch can
 see of your graphics card.
 
+## Seeing what a shrink costs
+
+Numbers are honest, but pictures are easier to trust. Every panel
+below was rendered on one machine with one setup: same base model,
+same seed, same prompt, same sampler - only the adapter file changes.
+For the character shots there is a control panel that halves the file
+without cutting its rank, so size and structure damage can be told
+apart.
+
+### A character adapter, four ways
+
+| 🟦 ORIGINAL<br>700 MB | 🟩 50% PRECISION-ONLY<br>350 MB | 🟨 50% RANK-CUT<br>350 MB | 🟥 35% SHRINK<br>245 MB |
+|---|---|---|---|
+| <img src="previews/character_original.jpg" width="300" alt="Original 700 MB adapter: blue-haired character in a white military uniform with a black chest strap, on a white background"> | <img src="previews/character_50_precision_only.jpg" width="300" alt="50 percent precision-only adapter, same character: matches the original - same face, strap and collar star"> | <img src="previews/character_50_rank_cut.jpg" width="300" alt="50 percent rank-reduced adapter, same character: at this seed also matches the original"> | <img src="previews/character_35_shrink.jpg" width="300" alt="35 percent shrunk adapter, same character: costume details drift - strap becomes a shoulder cord, background greys - but the character still reads as himself"> |
+
+At this seed both 350 MB files match the original: same face, same
+chest strap, same collar star. The 35% panel is where the costume
+starts re-imagining itself - the strap becomes a shoulder cord, the
+background greys, the star changes shape - while the character still
+reads as himself. Below 35% real damage is expected, and this page
+will not pretend otherwise.
+
+One honest caveat: small differences are seed-sensitive. Another seed
+showed a tell on the uniform at the 50% rank-cut panel that this seed
+does not show. That is exactly why the app reports measured numbers
+before you commit - and why this page puts pictures next to them.
+
+### A landscape, no people
+
+| 🌆 ORIGINAL | 🌆 50% RANK-CUT | 🌆 35% SHRINK |
+|---|---|---|
+| <img src="previews/city_original.jpg" width="430" alt="Original adapter on a landscape: futuristic monolithic city, pink sky, overgrown with flowers"> | <img src="previews/city_50_rank_cut.jpg" width="430" alt="50 percent rank-reduced adapter on the same landscape: scene preserved"> | <img src="previews/city_35_shrink.jpg" width="430" alt="35 percent shrunk adapter on the same landscape: scene preserved but weathering smooths and growth simplifies"> |
+
+Different subject, same story: 50% keeps the whole scene, 35% keeps
+the idea but smooths the weathering and simplifies the overgrowth.
+
+### The ladder, plainly
+
+On a precision-laddered file like this one the rungs are 100%, 50%
+(precision only, about zero error), 35%, 25% and below. Halving
+precision is the one free step; rank cuts below it cost structure,
+not just bytes. There is no faithful 60-90% rung on this ladder, and
+the tool says so instead of pretending. Every rung's price is shown
+before you pay it.
+
 ## Themes, languages and speech
 
 - Seven color themes, switchable at any time: Pink Glam, Midnight Glam
