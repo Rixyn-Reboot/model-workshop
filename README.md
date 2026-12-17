@@ -40,7 +40,7 @@ app. The release ships with that folder already created and empty,
 ready for your first save. As you save, you choose the file name
 pattern, whether to replace an existing file or save under a new
 number, whether the folder opens when you are done, and whether a
-short celebration plays at the end. All of it stays on your machine.
+short celebration plays at the end.
 
 ## How it was tested
 
@@ -134,8 +134,7 @@ is why 50% matches the original. Going smaller than that is like
 cropping the photo: the scene still reads, but parts are really
 gone - and at 35% the loss is already visible in the panels above.
 Between 50% and 100% the engine has nothing honest to offer,
-and it says so when you ask instead of guessing. Each option shows
-its measured cost in the app before you save.
+and it says so when you ask instead of guessing.
 
 ## Themes, languages and speech
 
@@ -208,9 +207,7 @@ shrinking happens on the PC, where your files live.
 
 ## Privacy
 
-Your model files never leave your computer. The phone interface is
-reachable only on your local Wi-Fi, protected by a one-time token, and
-is not reachable from the internet. There are no accounts, no
+Your model files never leave your computer. There are no accounts, no
 analytics and no telemetry.
 
 ## Troubleshooting
