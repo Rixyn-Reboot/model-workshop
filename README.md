@@ -5,9 +5,8 @@
 > **🎨 [Example images below](#shrink-cost-analysis)**
 
 Model Workshop trims AI adapter files and measures, honestly and
-exactly, what each trim takes away. Everything happens on your own
-computer: nothing is uploaded, nothing is phoned home, nothing is
-peeked at.
+exactly, what each trim takes away. The app works entirely on your
+computer. It never uploads your files or sends anything back.
 
 An adapter - a LoHa, LoRa or LoKr file - is a small add-on that teaches
 an AI image model a style, a character or a set of poses. They grow
