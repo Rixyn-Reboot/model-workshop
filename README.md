@@ -3,105 +3,106 @@
 *Make AI adapters smaller - and show you exactly what it costs.*
 
 Model Workshop trims AI adapter files and measures, honestly and
-exactly, what each trim takes away. Every part of that work happens on
-your own computer. Nothing is uploaded, nothing is phoned home,
-nothing is peeked at.
+exactly, what each trim takes away. Everything happens on your own
+computer: nothing is uploaded, nothing is phoned home, nothing is
+peeked at.
 
-An adapter - a LoHa, LoRa or LoKr file - is a little add-on that
-teaches an AI image model a style, a character or a set of poses.
-Adapters tend to grow fat: large, slow to share, slow to load. Model
-Workshop trims them with a careful hand, measures exactly what the
-trim costs in quality, and lets you choose the balance yourself. No
-guesses, no silent losses - just honest numbers you can see before you
-commit.
+An adapter - a LoHa, LoRa or LoKr file - is a small add-on that teaches
+an AI image model a style, a character or a set of poses. They grow
+large over time, which makes them slow to share and slow to load.
+Model Workshop reduces them to the size or quality you choose, tells
+you precisely what that choice costs, and lets you set the balance
+yourself. No guessing and no silent losses: every number on screen is
+a measured one, visible before you commit.
 
 Current version: 3.3
 
 ## What it does
 
-- Reads your adapter layer by layer, like a bookkeeper with a
-  magnifying glass
-- Shrinks to a size you choose, or to a quality you choose
-- Shows what each choice costs, in measured numbers, never guesses
+- Reads adapter files layer by layer
+- Reduces them to a size you choose, or to a quality you choose
+- Shows what each choice costs, in measured numbers
 - Maps every layer so you can see what was kept, reduced or dropped
-- Re-reads every saved file and checks it before it dares to say
-  "done"
-- Comes in seven color themes and ten languages, and can read your
-  results aloud
-- Animations and decorations you can switch off for quiet days
-- Lives on your desktop and on your phone, over your own Wi-Fi
+- Re-reads every saved file and checks it before reporting success
+- Offers seven color themes and ten interface languages, with results
+  read aloud
+- Lets you switch animations and decorations off for a quiet
+  interface
+- Runs as a desktop app on Windows, and as a phone remote over your
+  own Wi-Fi
 
 ## The Outputs folder
 
-Your shrunk treasures land in the Outputs folder that sits beside the
-app. The release arrives with that folder waiting - empty and eager.
-As you save, you choose the file name pattern, whether to replace an
-old file or start a new number, whether the folder opens when you are
-finished, and whether a small celebration plays. All of it stays on
-your machine, where it belongs.
+Shrunk files are saved by default in the "Outputs" folder next to the
+app. The release ships with that folder already created and empty,
+ready for your first save. As you save, you choose the file name
+pattern, whether to replace an existing file or save under a new
+number, whether the folder opens when you are done, and whether a
+short celebration plays at the end. All of it stays on your machine.
 
-## The proof: how this was tested
+## How it was tested
 
-We like our promises measured, so here is the receipt:
+This build was verified on real files, on real hardware, in more than
+one way:
 
 - Real files, real runs. A Grimly LoRA went 87.7 MB down to 43.8 MB.
   A GodChild LoHa went 700.2 MB down to 350.0 MB with a measured
-  0.43% error. Every output was re-read and engine-verified before
-  anyone was allowed to call it a success.
-- Tested twice over: once through the system Python, and once through
-  the self-contained bundle that ships inside the release zip. Both
-  produced verified, re-read output.
-- The whole package was launched and exercised end to end - window,
-  engine and phone remote included.
-- Automated tests keep watch over the things that matter:
-  accessibility, the phone page, and the promise that nothing ever
-  calls home.
-- The engine keeps its own report card: GPU-versus-CPU equality
-  checks, out-of-memory resilience, and device-honesty checks that
-  run wherever the hardware allows.
+  0.43% error. Every output was re-read and engine-verified before it
+  was called a success.
+- Two paths tested. The same jobs ran through the system Python and
+  through the self-contained bundle that ships inside the release zip;
+  both produced verified, re-checked output.
+- The complete package was launched and exercised end to end: desktop
+  window, engine and phone remote.
+- Automated tests cover accessibility, the phone page, and the
+  guarantee that nothing ever calls home.
+- The engine carries its own checks: GPU-versus-CPU equality,
+  resilience to running out of video memory, and honest reporting of
+  which device is actually being used.
 
-And the hardware truth, told plainly and without embarrassment: the
-PyTorch that ships with this build - and the standard Windows install
-that most people have - is a CPU-only build, so every run above was
-earned on the CPU. The graphics door, however, is built, metered and
-waiting. This machine carries an NVIDIA GeForce RTX 5060 Ti with 16
-GB of video memory; the engine meters that memory live while you
-work, retries and falls back layer by layer should it ever run short,
-and refuses to pretend a GPU is working when it is not. To open the
-door, run `python launch.py --install-cuda` from source (RTX 50-series
-cards want the CUDA 12.8 "cu128" build; the plain Windows PyTorch
-install will not see the card). Whenever you are curious,
+About the hardware, plainly: the PyTorch bundled with this build -
+like the standard Windows install - is a CPU-only build, so every run
+above was performed on the CPU. This machine does carry an NVIDIA
+GeForce RTX 5060 Ti with 16 GB of video memory, and the engine is
+ready for it: it reports GPU memory live during a run, retries a layer
+on the CPU if video memory ever runs short, and gives a clear error
+with instructions instead of silently pretending a GPU is working when
+it is not. To enable GPU acceleration from source, run
+`python launch.py --install-cuda`; RTX 50-series cards need a PyTorch
+built for CUDA 12.8 (the "cu128" index), which the standard Windows
+PyTorch install does not include. Whenever you are curious,
 `python model_workshop.py --gpu-info` prints exactly what PyTorch can
 see of your graphics card.
 
-## Look, feel and languages
+## Themes, languages and speech
 
-- Seven color themes, switchable at any moment: Pink Glam, Midnight
-  Glam (the default - dark plum with hot pink and gold), Ruby Velvet,
+- Seven color themes, switchable at any time: Pink Glam, Midnight Glam
+  (the default - dark plum with hot pink and gold), Ruby Velvet,
   Peach Fizz, Emerald Salon, Noir Deco and Pearl Deco.
 - Ten interface languages: English, Spanish, French, German,
   Portuguese, Italian, Russian, Japanese, Korean and Chinese. Menus,
-  charts and spoken words all follow your choice.
-- Speech: the app can read results aloud in your language. English
-  works offline for everyone, out of the box. Other languages ask for
-  a one-time offline voice pack - Windows Settings, Time & Language,
-  Speech, install your voice, and the app picks it up. On a phone it
-  happily borrows the phone's own voice.
-- Calm mode: the "No animation" switch silences animations and
-  decorations, the app honors the Windows reduced-motion setting on
-  its own, and the fidelity bulbs and the finish celebration each have
-  their own silencer.
+  charts and spoken results all follow the choice.
+- Speech: the app can read results aloud using your system's voice.
+  English works offline for everyone, out of the box. Other languages
+  need a one-time offline voice pack - install the voice in Windows
+  Settings under Time & Language, then Speech, and the app picks it up
+  automatically. On a phone it uses the phone's own voice.
+- Quiet mode: the "No animation" switch turns animations and
+  decorations off, and the app also follows the Windows reduced-motion
+  setting. The fidelity bulbs and the finish celebration can each be
+  switched off separately.
 
 ## Settings and screens
 
 Two screens share one engine: the desktop window, and a phone remote
-with a portrait-friendly layout of its own. The phone never holds your
-files - it is a remote control, nothing more. Settings cover the
-shrink target or fidelity target, precision, refinement, device,
-output naming, phone access, tray behavior, speech, language, theme
-and motion. "Remember my choices" keeps your preferences between
-sessions, and "Copy as command line" hands you the same job as a
-command you can paste anywhere.
+with its own portrait-friendly layout. The phone never holds your
+files - it is a remote control, and all processing happens on the PC.
+Settings cover the shrink target or fidelity target, precision,
+refinement level, processing device, output file naming, phone
+access, tray behavior, speech, language, theme and motion. "Remember
+my choices" keeps your preferences between sessions, and "Copy as
+command line" hands you the same job as a command you can paste
+anywhere.
 
 ## Requirements
 
@@ -116,7 +117,8 @@ command you can paste anywhere.
 2. Pick how small you want it, or how good you want it to stay.
 3. Read the numbers before saving: estimated size, fidelity score,
    and the worst-affected layer.
-4. Save. The file is re-read and checked before the app says a word.
+4. Save. The file is re-read and checked before the app reports
+   done.
 
 ## How to run it
 
@@ -135,16 +137,16 @@ That opens the browser interface. The Windows desktop app lives in the
 ## Using it from your phone
 
 The app shows a QR code. Scan it with your phone's camera while the
-phone shares your Wi-Fi. The phone page is guarded by a one-time token
-and is not reachable from the internet. Your files never move to the
-phone; the shrinking happens on the PC, where your files live.
+phone shares your Wi-Fi. The phone page is protected by a one-time
+token and is not reachable from the internet. Your files never move to
+the phone; all shrinking happens on the PC, where your files live.
 
 ## Privacy
 
 Your model files never leave your computer. The phone interface is
-reachable only on your local Wi-Fi, guarded by a one-time token, and
+reachable only on your local Wi-Fi, protected by a one-time token, and
 is not reachable from the internet. There are no accounts, no
-analytics and no telemetry. Nothing to opt out of.
+analytics and no telemetry.
 
 ## Troubleshooting
 
@@ -158,8 +160,9 @@ analytics and no telemetry. Nothing to opt out of.
   newer, and the PyTorch install command above.
 - The phone cannot connect? Make sure both devices share the same
   Wi-Fi, and generate a fresh QR code.
-- Shrinking feels slow and you expected a GPU? See "The proof" above:
-  this build runs on CPU unless a CUDA-capable PyTorch is installed.
+- Shrinking feels slow and you expected a GPU? See "How it was
+  tested" above: this build runs on CPU unless a CUDA-capable PyTorch
+  is installed.
 
 ## What is in each folder
 
