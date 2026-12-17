@@ -126,14 +126,15 @@ hairstyle and softens the face.
 
 <img src="previews/portrait_seed42_strip.jpg" width="900" alt="Three-panel strip: the original 700 MB portrait of a dark-haired character, the 50 percent shrink at 350 MB, and the 35 percent shrink at 245 MB; the 35 percent panel changes the hairstyle and softens the face">
 
-### The ladder, plainly
+### The sizes you can reach
 
-On a precision-laddered file like this one the rungs are 100%, 50%
-(precision only, about zero error), 35%, 25% and below. Halving
-precision is the one free step; rank cuts below it cost structure,
-not just bytes. There is no faithful 60-90% rung on this ladder, and
-the tool says so instead of pretending. Every rung's price is shown
-before you pay it.
+A file stored at full precision - like the one tested here - offers
+one free step: halve the precision, keep every layer intact, save
+half the bytes with almost no error. Below that, cuts remove
+structure, and each cut costs a little more of the character. The
+reachable sizes run 100%, 50%, 35%, 25% and below. There is no
+faithful 60-90% step, and the tool says so instead of pretending.
+Every step's price is shown before you pay it.
 
 ## Themes, languages and speech
 
