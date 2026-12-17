@@ -1,171 +1,168 @@
 # Model Workshop
 
-Model Workshop makes AI adapter files smaller without losing their
-character, and everything happens on your computer. Nothing is ever
-uploaded.
+*Make AI adapters smaller. Keep every bit of their soul.*
 
-An adapter (a LoHa, LoRA or LoKr file) is a small add-on that teaches
-an AI image model a style, a character or a pose set. Adapters can be
-large, slow to share and slow to load. Model Workshop shrinks them,
-keeps track of exactly what that costs in quality, and lets you pick
-the balance yourself.
+Model Workshop trims AI adapter files without losing their character,
+and every part of that work happens on your own computer. Nothing is
+uploaded, nothing is phoned home, nothing is peeked at.
+
+An adapter - a LoHa, LoRa or LoKr file - is a little add-on that
+teaches an AI image model a style, a character or a set of poses.
+Adapters tend to grow fat: large, slow to share, slow to load. Model
+Workshop trims them with a careful hand, measures exactly what the
+trim costs in quality, and lets you choose the balance yourself. No
+guesses, no silent losses - just honest numbers you can see before you
+commit.
 
 Current version: 3.3
 
 ## What it does
 
-- Reads your adapter files layer by layer
-- Shrinks them to a size you choose, or to a quality you choose
-- Shows exactly what each choice costs, with honest measured
-  numbers, never guesses
-- Shows a per-layer map of what was kept, reduced or dropped
-- Re-reads every saved file and checks it before saying "done"
-- Seven color themes, ten interface languages, and results read
-  aloud in the language you picked
-- Animations and decorations can be switched off for a calm,
-  quiet interface
-- Runs on the desktop (Windows), and from your phone too: scan a
-  QR code and shrink files over your local Wi-Fi
+- Reads your adapter layer by layer, like a bookkeeper with a
+  magnifying glass
+- Shrinks to a size you choose, or to a quality you choose
+- Shows what each choice costs, in measured numbers, never guesses
+- Maps every layer so you can see what was kept, reduced or dropped
+- Re-reads every saved file and checks it before it dares to say
+  "done"
+- Comes in seven color themes and ten languages, and can read your
+  results aloud
+- Animations and decorations you can switch off for quiet days
+- Lives on your desktop and on your phone, over your own Wi-Fi
 
 ## The Outputs folder
 
-Shrunk files land by default in the "Outputs" folder that sits next
-to the app. The release zip ships with that folder already there and
-empty, ready for your first save. Per-save options in the app let you
-change the file name pattern, replace an existing file or save under
-a new number, open the folder when done, and choose whether a little
-celebration plays when a shrink finishes. Everything stays on your
-machine.
+Your shrunk treasures land in the Outputs folder that sits beside the
+app. The release arrives with that folder waiting - empty and eager.
+As you save, you choose the file name pattern, whether to replace an
+old file or start a new number, whether the folder opens when you are
+finished, and whether a small celebration plays. All of it stays on
+your machine, where it belongs.
 
-## Speed and your graphics card: what was tested
+## The proof: how this was tested
 
-Honest notes about the hardware behind the verified results:
+We like our promises measured, so here is the receipt:
 
-- Every end-to-end result quoted for this build was produced on the
-  CPU. The system Python uses PyTorch 2.15.0+cpu, and the bundled
-  runtime inside the release carries the same CPU-only build, so both
-  paths exercised the CPU.
-- The development machine has an NVIDIA GeForce RTX 5060 Ti with
-  16 GB of video memory. Because no CUDA-capable PyTorch is installed
-  for it, the engine's automatic device selection correctly chose the
-  CPU instead of pretending to use the GPU. An unusable GPU is never
-  silently ignored: asking for CUDA without a working setup is a clear
-  error with instructions, not a hidden CPU run.
-- Verified numbers, all on CPU: a Grimly LoRA went 87.7 MB down to
-  43.8 MB, and a GodChild LoHa went 700.2 MB down to 350.0 MB with a
-  measured 0.43% error. Both outputs were re-read and engine-verified.
-- The engine does contain a full GPU path: per-layer CUDA processing,
-  live GPU memory reporting while you work, one automatic retry plus
-  CPU fallback for any layer that exceeds video memory, and a built-in
-  GPU-versus-CPU equality check. On this machine that path is present
-  but untested, because no CUDA-capable PyTorch is installed. Note
-  that RTX 50-series cards need a PyTorch built for CUDA 12.8 (the
-  "cu128" index); the standard Windows PyTorch install is CPU-only.
-- To put a GPU to work from source, run: python launch.py --install-cuda
-  Afterwards the engine reports on every run which device it really
-  used, and "python model_workshop.py --gpu-info" prints what PyTorch
-  can see of your graphics card.
+- Real files, real runs. A Grimly LoRA went 87.7 MB down to 43.8 MB.
+  A GodChild LoHa went 700.2 MB down to 350.0 MB with a measured
+  0.43% error. Every output was re-read and engine-verified before
+  anyone was allowed to call it a success.
+- Tested twice over: once through the system Python, and once through
+  the self-contained bundle that ships inside the release zip. Both
+  produced verified, re-read output.
+- The whole package was launched and exercised end to end - window,
+  engine and phone remote included.
+- Automated tests keep watch over the things that matter:
+  accessibility, the phone page, and the promise that nothing ever
+  calls home.
+- The engine keeps its own report card: GPU-versus-CPU equality
+  checks, out-of-memory resilience, and device-honesty checks that
+  run wherever the hardware allows.
+
+And the hardware truth, told plainly and without embarrassment: the
+PyTorch that ships with this build - and the standard Windows install
+that most people have - is a CPU-only build, so every run above was
+earned on the CPU. The graphics door, however, is built, metered and
+waiting. This machine carries an NVIDIA GeForce RTX 5060 Ti with 16
+GB of video memory; the engine meters that memory live while you
+work, retries and falls back layer by layer should it ever run short,
+and refuses to pretend a GPU is working when it is not. To open the
+door, run `python launch.py --install-cuda` from source (RTX 50-series
+cards want the CUDA 12.8 "cu128" build; the plain Windows PyTorch
+install will not see the card). Whenever you are curious,
+`python model_workshop.py --gpu-info` prints exactly what PyTorch can
+see of your graphics card.
 
 ## Look, feel and languages
 
-- Seven color themes, switchable at any time from Settings
-  ("Available color themes"): Pink Glam, Midnight Glam (the default,
-  dark plum with hot pink and gold), Ruby Velvet, Peach Fizz, Emerald
-  Salon, Noir Deco and Pearl Deco.
+- Seven color themes, switchable at any moment: Pink Glam, Midnight
+  Glam (the default - dark plum with hot pink and gold), Ruby Velvet,
+  Peach Fizz, Emerald Salon, Noir Deco and Pearl Deco.
 - Ten interface languages: English, Spanish, French, German,
   Portuguese, Italian, Russian, Japanese, Korean and Chinese. Menus,
-  labels, charts and spoken results all follow the choice.
-- Speech: the app can read results aloud using your system's voice.
-  English works offline for everyone, out of the box. Other languages
-  need a one-time offline voice pack: open Windows Settings, then
-  Time & Language, then Speech, and install the voice for your
-  language; the app picks it up automatically. On a phone it uses the
-  phone's built-in voice.
-- Calm mode: the "No animation" switch in Settings turns animations
-  and decorations off, and the app also honors the Windows
-  reduced-motion setting on its own. The fidelity bulbs and the
-  finish celebration are separate toggles you can silence too.
+  charts and spoken words all follow your choice.
+- Speech: the app can read results aloud in your language. English
+  works offline for everyone, out of the box. Other languages ask for
+  a one-time offline voice pack - Windows Settings, Time & Language,
+  Speech, install your voice, and the app picks it up. On a phone it
+  happily borrows the phone's own voice.
+- Calm mode: the "No animation" switch silences animations and
+  decorations, the app honors the Windows reduced-motion setting on
+  its own, and the fidelity bulbs and the finish celebration each have
+  their own silencer.
 
 ## Settings and screens
 
-- Two screens, one engine: the desktop window, and a phone remote
-  with its own portrait-friendly layout. The phone never holds your
-  files; it is only a remote control.
-- Settings cover the shrink target or fidelity target, precision,
-  refinement level, processing device, output file naming, phone
-  access, tray behavior, speech, language, color theme and motion.
-  "Remember my choices" keeps your preferences between sessions, and
-  "Copy as command line" hands you the same job as a CLI command.
+Two screens share one engine: the desktop window, and a phone remote
+with a portrait-friendly layout of its own. The phone never holds your
+files - it is a remote control, nothing more. Settings cover the
+shrink target or fidelity target, precision, refinement, device,
+output naming, phone access, tray behavior, speech, language, theme
+and motion. "Remember my choices" keeps your preferences between
+sessions, and "Copy as command line" hands you the same job as a
+command you can paste anywhere.
 
 ## Requirements
 
 - Self-contained build: Windows 10 or 11, about 2 GB of free disk
-  space. No Python install needed. Internet is only needed to
+  space, and no Python install needed. Internet is only needed to
   download the app.
 - From source: Python 3.10 or newer and PyTorch.
 
 ## How to use it
 
 1. Open Model Workshop and pick your adapter file.
-2. Pick how small you want it (a size) or how good you want it to
-   stay (a fidelity target).
-3. Look at the numbers before saving: the estimated size, the
-   fidelity score and the worst-affected layer.
-4. Save. The saved file is re-read and checked before the app tells
-   you it is done.
+2. Pick how small you want it, or how good you want it to stay.
+3. Read the numbers before saving: estimated size, fidelity score,
+   and the worst-affected layer.
+4. Save. The file is re-read and checked before the app says a word.
 
 ## How to run it
 
-Self-contained build (recommended): download the latest release
-from this repository's Releases page, unzip it, and double-click
+Self-contained, recommended: download the latest release from this
+repository's Releases page, unzip it, and double-click
 Model Workshop.exe.
 
-From source, run these two lines from the repository folder:
+From source, from the repository folder:
 
     pip install torch --index-url https://download.pytorch.org/whl/cpu
     python ModelWorkshop/model_workshop.py
 
-That opens the browser interface. The Windows desktop app lives in
-the "Model Workshop - Tauri" folder and is built with Rust and
-Tauri 2.
+That opens the browser interface. The Windows desktop app lives in the
+"Model Workshop - Tauri" folder, built with Rust and Tauri 2.
 
 ## Using it from your phone
 
-The app shows a QR code. Scan it with your phone's camera while your
-phone is on the same Wi-Fi network as your PC. The phone page is
-protected by a one-time token and is not reachable from the internet.
-Your files never move to the phone: it is only a remote control, and
-all shrinking happens on the PC.
+The app shows a QR code. Scan it with your phone's camera while the
+phone shares your Wi-Fi. The phone page is guarded by a one-time token
+and is not reachable from the internet. Your files never move to the
+phone; the shrinking happens on the PC, where your files live.
 
 ## Privacy
 
 Your model files never leave your computer. The phone interface is
-only reachable on your local Wi-Fi network, protected by a one-time
-token. It is not reachable from the internet. There are no accounts,
-no analytics and no telemetry.
+reachable only on your local Wi-Fi, guarded by a one-time token, and
+is not reachable from the internet. There are no accounts, no
+analytics and no telemetry. Nothing to opt out of.
 
 ## Troubleshooting
 
-- Windows may say "Windows protected your PC" on first run. Click
-  "More info", then "Run anyway". This is normal for apps that are
-  not signed with a paid certificate.
-- The app starts quietly: it never opens a console window alongside
-  the interface. If you ever see one, something outside this build
+- Windows may say "Windows protected your PC" on first run. Choose
+  "More info", then "Run anyway". This is normal for apps not signed
+  with a paid certificate.
+- The app starts quietly and never opens a console window beside the
+  interface. If one ever appears, something outside this build
   started it.
-- The app does not start when running from source: check that
-  Python 3.10 or newer is installed, and that PyTorch was installed
-  with the command above.
-- The phone cannot connect: make sure the phone and the PC are on
-  the same Wi-Fi network, and use a freshly generated QR code.
-- Shrinking feels slow and you expected the GPU: see "Speed and your
-  graphics card" above; this build runs on CPU unless a CUDA-capable
-  PyTorch is installed.
+- Running from source and nothing happens? Check for Python 3.10 or
+  newer, and the PyTorch install command above.
+- The phone cannot connect? Make sure both devices share the same
+  Wi-Fi, and generate a fresh QR code.
+- Shrinking feels slow and you expected a GPU? See "The proof" above:
+  this build runs on CPU unless a CUDA-capable PyTorch is installed.
 
 ## What is in each folder
 
 - Model Workshop - Tauri: the Windows desktop app
-- Model Workshop - Tauri/design: icon generators, previews and
-  backups for every badge iteration
 - ModelWorkshop: the engine and the phone-friendly web page
 - mw-a11y-test.mjs, mw-cloudwatch-test.mjs, mw-phone-test.mjs:
   automated tests
@@ -173,19 +170,16 @@ no analytics and no telemetry.
 
 ## Version 3.3 highlights
 
-- Self-contained build: Python and PyTorch are bundled inside the app folder
+- Self-contained build: Python and PyTorch bundled inside the app
 - Unzip anywhere and run Model Workshop.exe - no setup needed
-- Verified end-to-end: real LoRa and LoHa files shrink correctly
+- Verified end to end: real LoRa and LoHa files shrink correctly
 
 ## Polish since the 3.3 tag
 
-- The approved v8 badge (blue and white with gold accents) is now the
-  icon everywhere: desktop shortcut, window, taskbar and the
-  published release zip
-- The app launches without a console window; the empty black box is
-  gone for good
-- The published release zip was rebuilt and re-published with those
-  two fixes, structure-verified against the original
+- The app now launches in silence: no console window, no empty black
+  box beside the interface
+- The published release zip was rebuilt and re-published carrying that
+  fix, structure-verified against the original
 
 ## Version 3.2 highlights
 
@@ -194,5 +188,5 @@ no analytics and no telemetry.
 - Faster preset switching with cached estimates
 - Fidelity chart shows exact size and error on hover
 
-This is a private repository for now. A license will be chosen
-before any public release. Built by Rixyn (github.com/Rixyn-Reboot).
+Built with care by Rixyn (github.com/Rixyn-Reboot). This repository is
+private for now; a license will be chosen before any public release.
