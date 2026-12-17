@@ -19,17 +19,13 @@ silent losses: every number you see is measured, not guessed.
 
 ## What it does
 
-- Reads adapter files layer by layer
-- Reduces them to a size you choose, or to a quality you choose
-- Shows what each choice costs, in measured numbers
+- Shrinks an adapter to a size or a quality you choose
+- Shows what each choice costs before you save
 - Maps every layer so you can see what was kept, reduced or dropped
-- Re-reads every saved file and checks it before reporting success
-- Offers seven color themes and ten interface languages, with results
-  read aloud
-- Lets you switch animations and decorations off for a quiet
-  interface
-- Runs as a desktop app on Windows, and as a phone remote over your
-  own Wi-Fi
+- Re-reads and checks every saved file before reporting success
+- Runs as a Windows desktop app and as a phone remote over your Wi-Fi
+- Seven color themes, ten interface languages, spoken results and a
+  quiet mode
 
 ## The Outputs folder
 
