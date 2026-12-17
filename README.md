@@ -2,7 +2,7 @@
 
 *Shrink AI adapters.*
 
-> **🎨 [Example images below](#seeing-what-a-shrink-costs)**
+> **🎨 [Example images below](#shrink-cost-analysis)**
 
 Model Workshop trims AI adapter files and measures, honestly and
 exactly, what each trim takes away. Everything happens on your own
@@ -81,7 +81,7 @@ PyTorch install does not include. Whenever you are curious,
 `python model_workshop.py --gpu-info` prints exactly what PyTorch can
 see of your graphics card.
 
-## Seeing what a shrink costs
+## Shrink cost analysis
 
 The panels below compare the same picture at different adapter sizes.
 All renders used one machine and one setup: same base model, same
