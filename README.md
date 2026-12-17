@@ -2,14 +2,9 @@
 
 *Make AI adapters smaller - and show you exactly what it costs.*
 
-```text
-──────────────────  🎨  EXAMPLES, BELOW  ──────────────────
-         real renders at every rung, side by side
-```
-
-> 🟦 🟩 🟨 🟥 🌆
-
-[**↓ jump to the gallery - pictures at every rung**](#seeing-what-a-shrink-costs)
+> **🎨 Example images below** - real renders at every shrink rung,
+> side by side with the originals.
+> [See the example images](#seeing-what-a-shrink-costs)
 
 Model Workshop trims AI adapter files and measures, honestly and
 exactly, what each trim takes away. Everything happens on your own
@@ -95,6 +90,8 @@ without cutting its rank, so size and structure damage can be told
 apart.
 
 ### A character adapter, four ways
+
+> 🟦 🟩 🟨 🟥
 
 | 🟦 ORIGINAL<br>700 MB | 🟩 50% PRECISION-ONLY<br>350 MB | 🟨 50% RANK-CUT<br>350 MB | 🟥 35% SHRINK<br>245 MB |
 |---|---|---|---|
