@@ -2,8 +2,7 @@
 
 *Shrink AI adapters (LoRA, LoHa).*
 
-> **🎨 Example images below**
-> [See the example images](#seeing-what-a-shrink-costs)
+> **🎨 [Example images below](#seeing-what-a-shrink-costs)**
 
 Model Workshop trims AI adapter files and measures, honestly and
 exactly, what each trim takes away. Everything happens on your own
