@@ -129,9 +129,9 @@ hairstyle and softens the face.
 ### The sizes you can reach
 
 The file tested here stores every number at full 32-bit precision.
-Halving that precision is like rounding a number - writing 3.14159265
-as 3.14: half the digits, almost nothing lost in practice, and the
-note half as long. That is why 50% matches the original. Going smaller
+Halving that precision is like the studio master and the CD release
+of the same song: half the storage, and a difference only a critical
+listener would notice. That is why 50% matches the original. Going smaller
 than that removes real parts of the adapter, like cropping a photo:
 the scene still reads, but content is gone - and at 35% that loss is
 already visible in the panels above. So 50% is the size that keeps the character, and everything below it
