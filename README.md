@@ -2,8 +2,7 @@
 
 *Make AI adapters smaller - and show you exactly what it costs.*
 
-> **🎨 Example images below** - real renders at every shrink rung,
-> side by side with the originals.
+> **🎨 Example images below**
 > [See the example images](#seeing-what-a-shrink-costs)
 
 Model Workshop trims AI adapter files and measures, honestly and
