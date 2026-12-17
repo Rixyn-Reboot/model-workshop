@@ -445,21 +445,48 @@ fn stop_engine(app: &tauri::AppHandle) {
 /// the LAN URL when --lan is on) from stdout and records the engine so the next
 /// launch can reuse it.
 fn spawn_new_engine(app: tauri::AppHandle, lan: bool) {
-    let dir = std::env::var("MW_ENGINE_DIR").unwrap_or_else(|_| {
-        r"C:\AI-MODEL-STORAGE\AI Workspaces\LoHA Shrinker\ModelWorkshop".to_string()
-    });
-    let py = std::env::var("MW_PYTHON").unwrap_or_else(|_| "python".to_string());
+    // Self-contained release: prefer the bundled runtime (runtime\model_workshop.exe
+    // next to the app exe, carrying its own Python + torch). Fall back to the dev /
+    // system-Python path when no bundle is present, so source checkouts keep working.
+    let bundled = std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(|d| d.join("runtime").join("model_workshop.exe")))
+        .filter(|p| p.exists());
 
-    let mut cmd = Command::new(&py);
-    cmd.arg("model_workshop.py")
-        .arg("--port")
-        .arg("0")
-        .arg("--no-browser");
-    if lan {
-        cmd.arg("--lan");
-    }
+    let mut cmd = match bundled {
+        Some(bundle) => {
+            let rundir = bundle
+                .parent()
+                .unwrap_or(std::path::Path::new("."))
+                .to_path_buf();
+            let mut c = Command::new(bundle);
+            c.arg("--port")
+                .arg("0")
+                .arg("--no-browser");
+            if lan {
+                c.arg("--lan");
+            }
+            c.current_dir(rundir);
+            c
+        }
+        None => {
+            let dir = std::env::var("MW_ENGINE_DIR").unwrap_or_else(|_| {
+                r"C:\AI-MODEL-STORAGE\AI Workspaces\Model Workshop\ModelWorkshop".to_string()
+            });
+            let py = std::env::var("MW_PYTHON").unwrap_or_else(|_| "python".to_string());
+            let mut c = Command::new(&py);
+            c.arg("model_workshop.py")
+                .arg("--port")
+                .arg("0")
+                .arg("--no-browser");
+            if lan {
+                c.arg("--lan");
+            }
+            c.current_dir(&dir);
+            c
+        }
+    };
     let child = cmd
-        .current_dir(&dir)
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn();

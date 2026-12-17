@@ -2,7 +2,7 @@
 // renderPhone/syncPhone/pollPhone/renderQr code from the desktop frontend
 // and drives it with scripted engine_info responses.
 import fs from 'fs';
-const desk = fs.readFileSync('C:/AI-MODEL-STORAGE/AI Workspaces/LoHA Shrinker/Model Workshop - Tauri/frontend/index.html', 'utf8');
+const desk = fs.readFileSync('C:/AI-MODEL-STORAGE/AI Workspaces/Model Workshop/Model Workshop - Tauri/frontend/index.html', 'utf8');
 function slice(src, a, b){ const i = src.indexOf(a); const j = src.indexOf(b, i + 1); if (i < 0 || j < 0) throw new Error('anchor missing: ' + a); return src.slice(i, j); }
 const block = slice(desk, 'let phonePolling = false;', '(function initPhone');
 new Function(block);

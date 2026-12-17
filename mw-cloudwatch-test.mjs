@@ -1,8 +1,8 @@
 // Harness for the cloud-voice hang-watcher / retry / cloudDead logic.
 // Extracts the REAL speak() stack from both app files; uses controllable fake timers.
 import fs from 'fs';
-const desk = fs.readFileSync('C:/AI-MODEL-STORAGE/AI Workspaces/LoHA Shrinker/Model Workshop - Tauri/frontend/index.html', 'utf8');
-const mob  = fs.readFileSync('C:/AI-MODEL-STORAGE/AI Workspaces/LoHA Shrinker/ModelWorkshop/index.html', 'utf8');
+const desk = fs.readFileSync('C:/AI-MODEL-STORAGE/AI Workspaces/Model Workshop/Model Workshop - Tauri/frontend/index.html', 'utf8');
+const mob  = fs.readFileSync('C:/AI-MODEL-STORAGE/AI Workspaces/Model Workshop/ModelWorkshop/index.html', 'utf8');
 function slice(src, a, b){ const i = src.indexOf(a); const j = src.indexOf(b, i + 1); if (i < 0 || j < 0) throw new Error('anchor missing: ' + a); return src.slice(i, j); }
 const dBlock = slice(desk, 'function voiceLangOf(v){', 'function ttsVoices');
 const mBlock = slice(mob,  'function voiceLangOf(v){', 'function ttsVoices');

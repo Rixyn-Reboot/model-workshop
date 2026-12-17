@@ -1,8 +1,8 @@
 // Test harness: extracts the REAL new speak()/a11yDescribe code from both app files
 // and exercises it against stubbed speech + DOM. Nothing here is app code rewritten.
 import fs from 'fs';
-const desk = fs.readFileSync('C:/AI-MODEL-STORAGE/AI Workspaces/LoHA Shrinker/Model Workshop - Tauri/frontend/index.html', 'utf8');
-const mob  = fs.readFileSync('C:/AI-MODEL-STORAGE/AI Workspaces/LoHA Shrinker/ModelWorkshop/index.html', 'utf8');
+const desk = fs.readFileSync('C:/AI-MODEL-STORAGE/AI Workspaces/Model Workshop/Model Workshop - Tauri/frontend/index.html', 'utf8');
+const mob  = fs.readFileSync('C:/AI-MODEL-STORAGE/AI Workspaces/Model Workshop/ModelWorkshop/index.html', 'utf8');
 
 function slice(src, a, b){ const i = src.indexOf(a); const j = src.indexOf(b, i + 1); if (i < 0 || j < 0) throw new Error('anchor missing: ' + a); return src.slice(i, j); }
 let pass = 0, fail = 0;
