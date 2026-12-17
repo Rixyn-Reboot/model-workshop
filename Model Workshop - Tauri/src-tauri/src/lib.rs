@@ -20,6 +20,7 @@
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpStream;
+use std::os::windows::process::CommandExt;
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
 use std::time::Duration;
@@ -408,9 +409,11 @@ fn kill_engine(app: &tauri::AppHandle) {
     if let Some(rec) = read_record(&pid_file_path()) {
         if probe_engine(&rec.origin, &rec.token) {
             let pid_str = rec.pid.to_string();
-            let _ = Command::new("taskkill")
-                .args(["/PID", &pid_str, "/F"])
-                .status();
+            let mut tk = Command::new("taskkill");
+            tk.args(["/PID", &pid_str, "/F"]);
+            // taskkill is a console app too: hide its flash of a window.
+            tk.creation_flags(0x0800_0000);
+            let _ = tk.status();
         }
     }
 }
@@ -486,6 +489,10 @@ fn spawn_new_engine(app: tauri::AppHandle, lan: bool) {
             c
         }
     };
+    // The engine is a console-subsystem exe and both its pipes are captured
+    // here, so a visible console would sit empty for the whole session (the
+    // "black box"). CREATE_NO_WINDOW keeps the child windowless.
+    cmd.creation_flags(0x0800_0000);
     let child = cmd
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
