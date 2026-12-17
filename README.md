@@ -1,6 +1,6 @@
 # Model Workshop
 
-*Shrink AI adapters (LoRA, LoHa).*
+*Shrink AI adapters.*
 
 > **🎨 [Example images below](#seeing-what-a-shrink-costs)**
 
