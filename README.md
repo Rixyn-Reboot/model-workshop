@@ -50,7 +50,7 @@ one way:
   error. Every output was re-read and engine-verified before it was
   called a success. Compared side by side against the originals, the
   shrunk files showed no discernible change - the only difference
-  spotted was a background flower in one section.
+  spotted was a background flower in one section, for example.
 - Two paths tested. The same jobs ran through the system Python and
   through the self-contained bundle that ships inside the release zip;
   both produced verified, re-checked output.
