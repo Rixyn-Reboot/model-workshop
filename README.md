@@ -119,7 +119,7 @@ before you commit - and why this page puts pictures next to them.
 Different subject, same story: 50% keeps the whole scene, 35% keeps
 the idea but smooths the weathering and simplifies the overgrowth.
 
-### A second face, same ladder
+### The same test on a second character
 
 The 50% panel stays true to the original; the 35% panel changes the
 hairstyle and softens the face.
