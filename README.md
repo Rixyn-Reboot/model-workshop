@@ -1,6 +1,6 @@
 # Model Workshop
 
-*Make AI adapters smaller - and show you exactly what it costs.*
+*Make AI adapters smaller - with measurements, not promises.*
 
 > **🎨 Example images below**
 > [See the example images](#seeing-what-a-shrink-costs)
