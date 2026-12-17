@@ -100,15 +100,14 @@ apart.
 
 At this seed both 350 MB files match the original: same face, same
 chest strap, same collar star. The 35% panel is where the costume
-starts re-imagining itself - the strap becomes a shoulder cord, the
-background greys, the star changes shape - while the character still
-reads as himself. Below 35% real damage is expected, and this page
-will not pretend otherwise.
+starts changing - the strap becomes a shoulder cord, the background
+greys, the star changes shape - but the character still reads as
+himself. Below 35% expect real damage.
 
-One honest caveat: small differences are seed-sensitive. Another seed
-showed a tell on the uniform at the 50% rank-cut panel that this seed
-does not show. That is exactly why the app reports measured numbers
-before you commit - and why this page puts pictures next to them.
+One caveat: small differences change with the seed. Another seed
+showed a uniform difference at the 50% rank-cut panel that this seed
+does not. That is why the app reports measured numbers before you
+commit - and why this page puts pictures next to them.
 
 ### A landscape, no people
 
