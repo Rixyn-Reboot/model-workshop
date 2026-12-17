@@ -128,7 +128,7 @@ gone - and at 35% the loss is already visible in the panels above.
 Between 50% and 100% the engine has nothing honest to offer,
 and it says so when you ask instead of guessing.
 
-## Themes, languages and speech
+## Colors, languages and sound
 
 - Nine color themes, switchable at any time: Pink Glam, Midnight Glam
   (the default - dark plum with hot pink and gold), Ruby Velvet,
