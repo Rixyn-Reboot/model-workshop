@@ -92,8 +92,6 @@ apart.
 
 ### A character adapter, four ways
 
-> 🟦 🟩 🟨 🟥
-
 | 🟦 ORIGINAL<br>700 MB | 🟩 50% PRECISION-ONLY<br>350 MB | 🟨 50% RANK-CUT<br>350 MB | 🟥 35% SHRINK<br>245 MB |
 |---|---|---|---|
 | <img src="previews/character_original.jpg" width="300" alt="Original 700 MB adapter: blue-haired character in a white military uniform with a black chest strap, on a white background"> | <img src="previews/character_50_precision_only.jpg" width="300" alt="50 percent precision-only adapter, same character: matches the original - same face, strap and collar star"> | <img src="previews/character_50_rank_cut.jpg" width="300" alt="50 percent rank-reduced adapter, same character: at this seed also matches the original"> | <img src="previews/character_35_shrink.jpg" width="300" alt="35 percent shrunk adapter, same character: costume details drift - strap becomes a shoulder cord, background greys - but the character still reads as himself"> |
