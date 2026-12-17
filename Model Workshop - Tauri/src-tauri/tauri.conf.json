@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Model Workshop - Tauri",
+  "version": "0.1.0",
+  "identifier": "com.rixyx.modelworkshoptauri",
+  "build": {
+    "frontendDist": "../frontend"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Model Workshop - Tauri",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 480,
+        "minHeight": 400,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/icon.ico"]
+  }
+}

@@ -1,0 +1,16 @@
+MODEL WORKSHOP - CURRENT WORKING BUILD
+======================================
+
+This folder (..\ModelWorkshop) is the LATEST working build.
+Always launch the app from here: "Start Model Workshop.bat".
+
+Version: 3.2 (2026-12-15)
+  - upload temp-folder size cap + cleanup at startup
+  - single-instance guard (prevents two servers from the same folder;
+    "--force" overrides it)
+  - faster preset switching: size/error estimates and curves are cached
+    per loaded file and recomputed only when the file or settings change
+  - the fidelity chart shows exact size % / error % when you hover it
+
+Older, known-working versions are frozen in:
+  ..\versions\   (see ..\versions\README.txt for how to restore one)

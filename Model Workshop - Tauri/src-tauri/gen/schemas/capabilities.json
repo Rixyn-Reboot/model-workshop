@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Default capabilities for the main window (Stage 1: core only; dialog/share plugins get added with the real UI).","local":true,"windows":["main"],"permissions":["core:default"]}}

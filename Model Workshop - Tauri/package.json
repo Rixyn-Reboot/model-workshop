@@ -1,0 +1,12 @@
+{
+  "name": "model-workshop-tauri",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Model Workshop - Tauri: second-generation cross-platform desktop/mobile app (Stage 1 scaffold)",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

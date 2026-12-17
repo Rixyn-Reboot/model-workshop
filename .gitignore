@@ -1,0 +1,36 @@
+# --- Build outputs & binaries (ship via GitHub Releases, never in git) ---
+target/
+dist/
+build/
+*.exe
+*.zip
+
+# --- Local version snapshots (git history replaces these) ---
+releases/
+versions/
+old-versions/
+tools/
+
+# --- Generated phone QR page (machine-specific token) ---
+Model-Workshop-Phone-QR.html
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- NEVER ship personal model files ---
+*.safetensors
+*.ckpt
+*.pt
+*.gguf
+
+# --- Engine runtime record (port + token, machine-specific) ---
+mwtauri-engine.json
+
+# --- OS / editor noise ---
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+node_modules/

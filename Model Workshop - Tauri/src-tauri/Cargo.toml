@@ -1,0 +1,29 @@
+[package]
+name = "model-workshop-tauri"
+version = "0.1.0"
+description = "Model Workshop - Tauri: second-generation cross-platform app"
+edition = "2021"
+
+# The lib name is what src/main.rs calls; staticlib+cdylib are required for
+# the future mobile targets (Android/iOS build as native libs).
+[lib]
+name = "model_workshop_tauri"
+# Desktop stage: rlib only. The exe links it directly; no DLL export table
+# (GNU ld chokes on 88k+ exports: "export ordinal too large").
+# Stage 4 (mobile) will re-add "cdylib"/"staticlib" for the Android/iOS linkers.
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# tray-icon: system tray (Stage 5). image-png: decode the tray icon PNG.
+tauri = { version = "2.13", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

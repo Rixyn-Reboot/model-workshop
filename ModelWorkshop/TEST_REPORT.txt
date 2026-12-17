@@ -1,0 +1,877 @@
+MODEL WORKSHOP 3.2 - TEST REPORT
+Generated 2026-12-14 from real runs on the owner's machine (Windows 11). Nothing below is
+estimated or written from memory. What could not be tested is listed at the end.
+Sections 1-16 record the runs up to app version 3.1; sections 17-18 (2026-12-15) add the
+versioning/backup structure and the app 3.2 batch.
+
+ENVIRONMENT USED FOR THESE TESTS
+  Python 3.13.15, torch 2.15.0+cpu (CPU-only build), safetensors 0.8.0, numpy NOT installed -
+  the exact condition that crashed version 3.0 with "ModuleNotFoundError: No module named 'numpy'".
+  The RTX 5060 Ti is not usable by this torch build, so the GPU path could not be run for real.
+  Browser: headless Edge 159 (Chromium). NOTE: headless Firefox 161 hung on this machine in
+  both --dump-dom variants tested (40 s timeout / empty output), so the browser tests below
+  ran on headless Edge. The v3.0 baseline report used headless Firefox; that deviation is noted.
+
+1. SELF-TEST  (python model_workshop.py --self-test)   RESULT: 81 passed, 0 failed, 2 skipped
+  Skipped, on purpose:
+   - "GPU processing": this torch build has no CUDA; simulated failures only (see section 7).
+   - "official reader reads our files": needs the safetensors package's writer, which needs
+     numpy, which is not installed. Skipped by design, not a failure.
+  Covers: maths (Hadamard/face-splitting, LoRa, LoKr, DoRA identity), LoHa shrink, LoRa
+  conversion, DoRA/DoHa bit-exact locking, precision casts, rank/size/fidelity targets,
+  fault injection (13/13 caught), file protection, metadata, bad input, devices,
+  and the new built-in I/O tests:
+   - round-trip of all 11 supported dtypes + scalars + empty tensors + unicode metadata;
+   - official-package compatibility both ways (our writer -> official reader; and the skip
+     above for the reverse direction without numpy);
+   - six damaged-file cases refused with clear errors;
+   - a child process with numpy AND safetensors blocked that completes write -> shrink ->
+     verify end to end;
+   - a mutation that restores the official save_file: the suite then fails without numpy,
+     proving the built-in I/O is what carries the app.
+
+2. MUTATION TESTING  (python test_mutations.py)   RESULT: 11 of 11 caught
+  Each mutation breaks one guarantee in a child process; the self-test must notice.
+  Caught: trust_memory (stale GPU cache), no_dora_lock (DoRA reduction without consent),
+  reround_scales (dora_scale re-rounded), direct_write (no temp file + atomic replace),
+  skew_loha_alpha (alpha/dim applied twice), skew_hadamard (wrong Hadamard order),
+  no_oom_fallback (GPU OOM not handled), ignore_metadata, loose_tolerance (verification
+  tolerance widened), no_original_protection, no_temp_cleanup.
+
+3. COMPATIBILITY MATRIX  (python test_matrix.py)   RESULT: 600 combinations, 0 unexpected
+  5 file types x 5 specs x 3 formats x 4 precisions x 2 DoRA settings.
+   - mixed file:       120 -> 100 ok,  20 expected refusals (DoHa layers locked: the LoRa
+     conversion is correctly refused while they are locked).
+   - dora+lora+loha:   360 -> 340 ok,  20 expected refusals (same reason).
+   - lokr file:        120 -> 120 ok.
+  Every "ok" combination re-read the saved file from disk and checked it.
+
+4. LAUNCHER  (python test_launch.py)   RESULT: 44 passed, 0 failed
+  Unit: build choice (NVIDIA on Windows/Linux -> cu128, otherwise the CPU build, macOS never
+  CUDA), environment paths per platform, index URLs and the MW_INDEX_URL mirror, MW_TORCH_SPEC,
+  and the child-process import check (a torch that raises OSError counts as "not usable",
+  never a crash).
+  Real flow with a small stand-in package instead of PyTorch (a hand-built wheel providing a
+  fake torch module - the real download was NOT performed, see section 7):
+   - non-interactive without --yes: refuses, installs nothing, does not launch the app;
+   - first run with --yes: creates the private environment, installs the stand-in, launches
+     the app with MW_LAUNCHER=1, arguments forwarded intact;
+   - second launch: the environment is not rebuilt (a marker file inside it survived);
+   - --reset-env deletes the environment; --dry-run changes and launches nothing; --env-info
+     reports; direct use when the starting Python already has PyTorch (no environment created).
+
+5. END-TO-END ON THE OWNER'S REAL FILE
+  Input: GodChild_Anima_KaoriYuki_Loha_Rixyn.safetensors - 734,185,776 bytes, 280 LoHa layers,
+  700.2 MB (the kind of file that crashed v3.0).
+  Command: python model_workshop.py <file> --size-pct 50   (device: cpu)
+  Result: 700.2 MB -> 350.0 MB (50%), smaller LoHa, dims 49..64, 0 layers dropped,
+  verified from the saved file: overall weight-change error 0.49%, worst layer 47.20%.
+  Re-run with the 3.1 defaults (refine = thorough): 13.7 s on CPU, 700.2 MB -> 350.0 MB,
+  overall error 0.43%, worst layer 41.53%, 1400 tensors re-verified, exit code 0 with
+  --json printing the machine-readable result as a single JSON object.
+  The worst-layer number is a small-layer artefact of hitting an exact 50% budget; the receipt
+  shows both numbers. The original file's SHA-256 is identical before and after the run
+  (C832A06860EC4257907DBB5B7589ADC28C301408A9707F3E48319ABB23854C72) - the original is never
+  touched.
+
+6. UX FEATURE SET (3.1 addendum)
+  Quality options: Fast removed; Best Quality (thorough) is the default, Balanced
+  (standard) and Quick pass (light) remain as explicit alternatives with their
+  trade-offs described in the hint line and in every language. Invalid saved values
+  migrate to the default on load.
+  Native file pickers: Browse and Save-to use the standard Windows file dialog
+  (tkinter askopenfilenames / askdirectory) via /api/pick, with multi-select feeding
+  the batch queue. The old custom browser remains only as a fallback when tkinter is
+  unavailable. Honest note: the OS dialog follows Windows' own colours; an app theme
+  cannot repaint it.
+  Drag & drop and upload: files dropped on the window are POSTed to /api/upload into
+  the temp upload directory and queued; upload paths are sanitized and token-checked.
+  Batch queue: named queue panel with per-item state (queued/working/done/failed/
+  cancelled), run sequentially through load + shrink, copyable summary of all results.
+  Saved presets: quality + precision + format + name template + metadata bundled under
+  a user-given name in localStorage, one click to apply, per-preset delete.
+  Estimate only: recomputes the plan without writing anything and flashes the preview
+  stats. Phase chips (read / plan / write / verify) follow the engine's progress
+  messages. Copy summary: one click copies the result (or queue) summary to the
+  clipboard. Language auto-detect: a fresh profile picks the browser language when it
+  matches one of the ten, falling back to English.
+  Testing: test_themes.py now runs 24 browser checks per theme (including phase
+  mapping and the new UI elements) plus static wiring checks: 104 passed, 0 failed (26 browser checks per theme).
+  The self-test was re-run against the patched engine: 81 passed, 0 failed, 2 skipped.
+  The mutation test and compatibility matrix predate this addendum and target code the
+  addendum did not touch (quantisation math, I/O, launcher).
+
+7. COLOR THEME REDESIGN  (python test_themes.py)   RESULT: 104 passed, 0 failed
+  Static (52 checks): nine themes + Custom, every theme defines the full 27-variable set,
+  the brief's accent/background hexes are present, the animated title CSS (h1, h1 .ai, h1 em,
+  @keyframes shine) is byte-identical to the v3.0 baseline ZIP, string-light borders defined,
+  three drawer tabs (Color Theme / Display / Options), and all 10 languages carry the new
+  strings (tab_look, tab_disp, set_avail, th_ruby, th_emerald, th_peach).
+  Colour distances, old (6 themes) vs new (9): pooled minimum pairwise distance 13.4 -> 11.3
+  (the pooled minimum shrinks simply because there are three more themes, and the brief fixes
+  every background and accent hex); per-theme centroid minimum 40.4 -> 48.1 and accent minimum
+  20.0 -> 24.0 - the per-theme distinctness improved. Both sets of numbers are reported.
+  Browser (headless Edge, against the real server from a temp copy of the app folder, plus a
+  file:// run for the itch.io demo path): 20 checks x 10 themes - switching themes changes the
+  root variables, nine distinct accents and backgrounds, clicking a card switches the theme,
+  string-light pseudo-elements are drawn and calm mode stops them, no page scroll at
+  1366x768, the Options tab renders (DoRA opt-in, GPU report), no JavaScript errors.
+  Screenshots of every theme plus the drawer card grid: 11 PNGs in
+  ..\test-evidence\_theme_screenshots\ (kept outside the app folder; not part of the ZIP).
+  Demo mode over file:// (the itch.io path): the demo pill appears with its text and the title
+  is preserved.
+
+8. COMPRESSION AUDIT: ESTIMATES vs ACTUAL FILES (real 700.2 MB LoHa, fp16, CPU)
+   Each row: the engine's plan for the target, then the file actually written and
+   re-verified from disk. Delta = actual minus estimated megabytes.
+   target  est MB   act MB   delta   est err%  meas err%  dropped/280  verified
+   75%      350.2    350.2    0.0      0.000      0.041       0         yes
+   50%      350.0    350.0    0.0      0.492      0.431       0         yes
+   35%      244.8    244.8    0.0     20.695     20.601      99         yes
+   25%      175.0    175.0    0.0     30.271     30.257     166         yes
+   15%      103.1    103.1    0.0     39.692     39.673     221         yes
+   10%       69.9     69.9    0.0     43.784     43.771     244         yes
+    5%       34.9     34.9    0.0     48.018     48.015     266         yes
+   Findings:
+   - Byte estimates are exact: the plan sums every tensor's real byte count (payload,
+     headers, key overhead), so the written file matches the estimate to 0.1 MB at
+     every target. Nothing shown is invented.
+   - Error estimates are close to measured values (worst gap 0.094 points at 35%):
+     the plan predicts the SVD-truncation error before writing; the receipt then
+     measures the error of the file that was actually saved.
+   - The 75% row is the precision floor at work: at fp16 the full-rank file is already
+     50% of the source bytes, so a 75% budget cannot be reduced further and the plan
+     correctly keeps every layer lossless. The preview shows the real numbers
+     (350.2 MB, ~0% error), never the bare target label.
+   - The extreme end is as serious as it looks: at 5% only 14 of 280 layers survive at
+     all and the measured error is 48%. The interface therefore labels targets of 10%
+     and below with a plain-language warning and presents them under Advanced.
+   - The audit ran at fp16 (the CLI default). The web preview's default precision is
+     "same as source"; the byte accounting is parametric in precision, so the
+     estimate-equals-actual property holds for either choice.
+
+9. NOT TESTED ON THIS MACHINE (stated honestly)
+  - The real GPU path was not tested when this report's CPU results were
+    recorded (the environment was CPU-only; GPU behaviour was exercised with
+    simulated failures only). UPDATE 2026-12-15: the owner installed the CUDA
+    build and the real GPU path has since been verified - see section 19.
+  - The real PyTorch download through the launcher: the stand-in-wheel test
+    covered the flow; on 2026-12-15 the owner additionally installed the real
+    cu128 build through the same launcher path (2.8 GB from
+    download.pytorch.org), which completed and verified (section 19).
+  - Headless Firefox (hung on this machine; headless Edge 159 used instead).
+  - Embedding on itch.io (no account here); the demo mode itself was tested over file://.
+  - Windows .exe packaging: considered, not implemented - it cannot be built or tested
+    reliably here, and bundling PyTorch would make the archive enormous. launch.py is the
+    supported entry point.
+
+10. v3.3 - POLISH BATCH AND PEFT-STYLE LORA SUPPORT (added after section 9)
+
+  UI / layout batch (owner requests 9, 11-15), verified in headless Edge and in the
+  live browser at 1280x800:
+  - The Analyze button was being squeezed below its label by flex (68 px wide, text
+    clipped). Buttons are now flex:none; the button renders 88 px with the label intact.
+  - Header shimmer: the tile travel changed from one 200% tile in 7 s to two 300%
+    tiles in 11 s with softer gradient stops. The loop is still seamless (travel is
+    a whole number of tiles) but the sweep reads as a soft shimmer, not a mechanical
+    slide. Theme-adaptive through --shine-a/b/c as before.
+  - Title typography: the display stack changed from the Playfair/Didot/Palatino serif
+    fallbacks to a modern sans identity (Segoe UI Variable Display -> Segoe UI ->
+    system-ui) at weight 700 with -0.022em tracking, per the owner's choice.
+  - Stray dots around the bow emblem: root cause was a fixed full-viewport sparkle
+    overlay (30 randomly placed star spans). It was visible only in the transparent
+    header band, which is why the dots clustered around the icon. The overlay is
+    removed; the glitter now lives inside the emblem box as four contained sparkles,
+    still controlled by the (renamed) "Emblem sparkles" toggle.
+  - Step badges 1/2 redesigned as round state badges with three visual states:
+    upcoming (muted ring), current (accent ring), done (gold ring), driven by
+    updateSteps() on load, shrink and reset.
+  - Tagline reworded in all 10 languages to the owner's preferred phrasing
+    ("Privately compress and optimize LoRA, LoHa, LoKr, and other model adapters -
+    entirely on your own computer." in English).
+  - "Estimate only" no longer just flashes: it opens a persistent estimate card in
+    the preview pane (output size, % of original, size reduction, fidelity,
+    worst-layer error, rank range, layers dropped) plus a limitations note when
+    layers would be dropped, with a copy button. The card follows live changes and
+    the chart keeps a 12 rem minimum height so it is not crushed by the card.
+  - Simplified mode: new toggle under Display -> Effects. Hides string lights, bulbs
+    and emblem sparkles, flattens shadows/gradients/ornaments and stops the shimmer
+    animation; the full workflow and every control stay. Persisted with the other
+    settings; one click to return to the decorated look.
+
+  PEFT-style LoRA support (owner request 10), engine-only change in
+  model_workshop.py:
+  - Detection via PEFT_KEY_RE/_peft_parse() for PEFT save_pretrained tensors
+    (lora_A/lora_B in ".default." and bare form, lora_embedding_A/B,
+    lora_magnitude_vector, AdaLoRA lora_s/lora_E_*, modules_to_save). It runs only
+    when the LoHa/LoRA/LoKr parsers find nothing, so PEFT files are never forced
+    through those parsers. The old rejection message now only fires for genuinely
+    unsupported leftovers.
+  - Compression is SVD truncation of the delta product B@A using the engine's
+    existing 'lora' error accounting; the plan/estimate/verify pipeline is reused.
+    New st_exact_size()/peft_out_spec() mirror the writer step-for-step, so for PEFT
+    files the estimated bytes equal the written file's bytes exactly (asserted in
+    the self-test across dim/size_pct/err_pct x fp32/fp16). Legacy formats keep
+    their previous accounting, unchanged.
+  - Output keeps the PEFT key layout (no alpha tensor added); non-lora tensors pass
+    through unchanged; modules_to_save and magnitude vectors are dtype-exact.
+  - Variant policy, stated rather than guessed: plain pairs are truncated;
+    embedding pairs, DoRA pairs, magnitude-only groups and AdaLoRA-accompanied
+    layers are LOCKED with notes ("entirely PEFT DoRA" when every layer is locked);
+    AdaLoRA-only files are refused with an error naming the actual tensors;
+    unpaired/odd-shaped fragments are never guessed at. allow_dora does not unlock
+    PEFT layers.
+  - formats_for reports {keep: True, lora: False} with a reason for PEFT files;
+    type_label "PEFT LoRA"; /api/layers gains additive locked[]/notes[] fields.
+
+  Evidence for this batch (all re-run on this machine):
+  - test_themes.py: 110 passed, 0 failed (10 themes x 33 browser checks incl. the
+    new simplified-mode and estimate-card checks, plus static wiring checks).
+  - model_workshop.py --self-test: 104 passed, 0 failed, 2 skipped
+    (section 13 adds 23 PEFT checks; evidence _peft_selftest_final.txt).
+  - test_matrix.py: 600 combinations, 0 unexpected failures
+    (evidence _peft_matrix_log.txt).
+  - Real-file regression: GodChild_Anima_KaoriYuki_Loha_Rixyn.safetensors (700.2 MB,
+    280 LoHa layers) at --size-pct 50 --json: exit 0, verified=true,
+    734,185,776 -> 366,959,328 bytes (49.98%), err_global 0.43%
+    (evidence _peft_regression_json.txt).
+  - Caveat stated honestly: no real PEFT checkpoint exists in this workspace, so the
+    PEFT path is validated against synthesised standard-layout checkpoints, not the
+    owner's 280-tensor file. Non-default adapter names (e.g. lora_A.myadapter.weight)
+    are not recognised; PEFT_KEY_RE is the single place to widen if that file differs.
+
+11. v3.4 - REGRESSION FIXES FOR THE v3.3 POLISH BATCH (owner requests 16-22)
+
+  Each fix was verified in headless Edge (10 themes x 42 browser checks, 0 failures)
+  and by re-reading the rendered DOM, not by inspection alone.
+
+  - 16 Broken gradient word: the simplified-mode rule set the title gradient with the
+    `background:` shorthand, which resets `background-clip` to border-box; with
+    `color:transparent` the whole em box painted as a solid gradient block and the
+    word "Workshop" vanished. Both the base and simplified rules now use
+    `background-image:` only, so the lettering clip survives every mode and theme.
+    The browser suite asserts `background-clip:text` and a non-zero text width in
+    both normal and simplified mode on all ten themes.
+  - 17 Shimmer speed: travel changed to one 300% tile over 26 s with a symmetric
+    cubic-bezier ease. Velocity is zero at both cycle ends, so the loop joins
+    invisibly; the sweep now reads as a slow shimmer instead of a moving object.
+  - 18 Tagline reworded in all 10 languages (both dictionaries), no em dash:
+    "A local, privacy-focused toolkit for compressing and optimizing LoRA, LoHa,
+    LoKr, and other model adapters."
+  - 19 Simplified mode made visibly simpler: it now also removes the inner gold
+    frame line and art-deco corner fans, the divider flourish and the title star,
+    flattens the tag card and drop zone to plain surfaces, drops the icon glow and
+    tightens radii on frames, tiles, buttons, pills, chips and cards. No feature,
+    setting or information is removed - presentation only.
+  - 20 Compact layout made effective: independent of simplified mode, it tightens
+    header padding, pane padding and gaps, stats/readout/est-card spacing, drop and
+    tag paddings, button paddings and the layer-map box height. The suite asserts
+    the pane padding actually shrinks and that the two modes toggle independently.
+  - 21 Text-scale slider: applying the scale during the drag re-laid out the
+    rem-based track under the cursor, feeding pointer position back into the value
+    (the "jumps"). The scale is now applied on release only; during the drag the
+    readout label follows. The suite dispatches input+change events and asserts
+    mid-drag applies nothing and release applies exactly.
+  - 22 Layer-map hover: the tooltip text made the map header row wrap, shrinking
+    the canvas box; the fixed-size bitmap then scaled, squishing every circle at
+    once. The row is now nowrap with ellipsis and the hint is hidden while hovering,
+    so the geometry cannot change; the hovered sequin gets its own slight enlargement
+    and emphasis ring, neighbours untouched. The suite dispatches a pointermove over
+    a sequin and asserts the canvas box is pixel-identical before and after.
+
+  Evidence: test_themes.py 110 passed, 0 failed (screenshots in test-evidence/).
+
+12. v3.5 - COMPACT REMOVED, NO-ANIMATION MODE, STATIC LAYER MAP, EXACT ESTIMATES
+
+  - 1 Compact Layout removed entirely: toggle, wiring, CSS block, default key and
+    all ten language labels are gone; nothing else references it. Simplified Mode,
+    themes and the rest of the interface are untouched.
+  - 2 "Calm Mode" renamed to "No animation" (all ten languages). One global rule
+    (body.calm * {animation:none!important;transition:none!important}) stops every
+    decorative animation and transition - header shimmer, emblem sparkles, fidelity
+    bulbs, string lights, receipt rise, hover tweens - while layout, colours and
+    functionality stay exactly as in normal mode; hover feedback remains as an
+    instant state change. The suite asserts the shimmer stops and the lettering
+    survives, then that it toggles back on.
+  - 3 Layer Map hover is now completely stationary: the enlargement is gone; the
+    hovered sequin is emphasised only by brightness, a white border and a soft glow
+    at its exact original radius and position; every other circle is untouched. The
+    suite dispatches a pointermove over a sequin and asserts the canvas box is
+    pixel-identical before and after.
+  - 4 Estimate Only audited and made byte-exact for EVERY format. The audit found
+    PEFT files were already exact but legacy formats (LoHa keep, LoHa->LoRA, LoKr,
+    plain LoRA) used a model-based figure on a flat 70-byte header constant,
+    missing JSON header syntax, 8-byte padding, 0-dim alpha tensors, per-branch key
+    layouts and metadata-mode effects (measured drift +2,350 to +7,891 B on the
+    real 734 MB file). out_spec()/file_bytes() now mirror the writer's output
+    assembly step-for-step and are applied unconditionally in estimate, curve,
+    pills, run log and --analyze. Real-file verification (estimate vs written):
+      keep fp32 75%: 549,267,840 / 549,267,840 delta 0
+      keep fp16 50%: 366,959,328 / 366,959,328 delta 0
+      lora fp16 50%: 367,041,304 / 367,041,304 delta 0
+      keep fp16 25%: 183,517,008 / 183,517,008 delta 0
+    The displayed pct is the ratio of those bytes; the receipt's fidelity figures
+    come from the saved file's delta rebuild, not the plan. Remaining approximations
+    affect nothing reported: size-target allocation lands near-but-not-exactly at
+    the target (discrete per-layer dim choices) and chart axis bounds are cosmetic.
+
+  Evidence: test_themes.py 114 passed, 0 failed; self-test 111 passed, 0 failed,
+  2 skipped (no CUDA, no numpy). Screenshots in test-evidence/.
+
+13. v3.6 - HOVER STILL-READING FIX, DRAWER STABILITY, THEME ORDER, LAYER INFO CHIP
+
+  - 1 Layer Map hover, second pass: the canvas draw path was already geometry-clean,
+    so the remaining perceived enlargement was the 6 px shadowBlur glow, whose halo
+    bleeds past the rim of small sequins and reads as growth. The glow is gone; the
+    hovered sequin is emphasised only by brightness plus a crisp white border at its
+    exact original radius. Verification now inspects RENDERED PIXELS, not DOM boxes:
+    the suite reads the canvas row through the hovered circle and asserts the ink
+    extent (alpha > 40) is identical before and after hover, and that the canvas
+    element carries no CSS transform. A live-browser hover was also inspected
+    visually: only the hovered circle's ink changes and the info chip appears.
+  - 2 Settings sidebar flicker fixed at the root: the drawer's entrance used a
+    permanent `animation:slide`, so toggling No animation off re-applied the
+    animation property and restarted the slide (the disappear-and-slide-back). The
+    entrance now lives on a .opening class added only while opening and removed
+    320 ms later; toggling the setting can never restart it. The suite opens the
+    drawer, lets the entrance finish, toggles the setting both ways and asserts the
+    drawer stays visible with animation-name none throughout.
+  - 3 Colour themes: Custom and Lilac Dream exchanged positions in the picker.
+    Functionality, colours and styling untouched.
+  - 4 Layer Map info chip (optional enhancement, implemented conservatively): a
+    small absolutely-positioned, pointer-transparent chip appears beside the hovered
+    sequin with the full tensor name plus a plain-language role derived strictly
+    from the adapter's own layer names - UNet downsampling/upsampling stage, middle
+    block, transformer block, attention head and projection (query/key/value/output),
+    feed-forward (ff or mlp), input/output convolutions, text-encoder layer. Both
+    SD-style (down_blocks_N_attentions_M_..._to_q) and DiT-style
+    (unet_blocks_N_cross_attn_...) key layouts are covered; unparseable names fall
+    back to "adapter layer" - nothing is invented. Because the chip is absolutely
+    positioned it cannot affect the map's layout or the circles' geometry. A
+    follow-up measurement of the owner's own normal-vs-hover screenshots (circle
+    diameter 14-15 px and column pitch 15.5-16 px in BOTH states) confirmed the
+    geometry is identical; the only hover differences are the tip line, the hovered
+    circle's rim and the chip. A whole-canvas pixel diff (bounding box of changed
+    pixels <= 3 cells) now proves in-suite that a hover repaints exactly one circle.
+    Chip descriptions also cover diffusion_model.blocks.N.* (Flux-family) key
+    layouts: self-/cross-attention projections and feed-forward blocks.
+
+  Evidence: test_themes.py 118 passed, 0 failed (10 themes x 45 browser checks plus
+  static contracts); screenshots in test-evidence/.
+
+14. v3.7 - THE PERSISTENT HOVER ENLARGEMENT, ROOT-CAUSED; TEST HONESTY FIX
+
+  Owner report: sequins still enlarged on hover, with normal-vs-hover screenshots.
+  Pixel-measuring those screenshots first (circle diameter 14-15 px and column
+  pitch 15.5-16 px in BOTH states) showed the two captures agree on geometry;
+  the visible differences were the tip line, the hovered rim and the chip. The
+  screenshots could not reproduce the enlargement, so the search went elsewhere -
+  and the suite finally got the means to look.
+
+  TEST HONESTY: every earlier "the suite verifies hover" claim was false in
+  practice. The runner wrote its results before the async estimate arrived, so
+  the hover block's guard skipped it silently on every theme; a synthetic legend
+  test then nulled S.est/S.layers before the block anyway. The runner now boots
+  the built-in demo dataset (and re-boots it after the synthetic test), so the
+  hover checks execute: 54 internal checks per theme, all passing.
+
+  ROOT CAUSE, found by the now-running checks: hiding the header hint with
+  display:none and filling the tip changed the .seqh row height by ~3.4 px, which
+  resized the canvas box; the fixed-size bitmap was then repainted at the new box
+  size, so EVERY circle scaled slightly on hover. Fixes: the header row now has a
+  fixed height (1.15rem, centred, clipped) and the hint is hidden with
+  visibility:hidden so the row cannot change height in either direction.
+
+  Proof now in-suite per theme (all passing): canvas box identical before/after
+  hover; rendered ink extent through the hovered circle identical (raster
+  inspection); whole-canvas pixel diff bounding box <= 3 cells (a single circle
+  changes); canvas carries no CSS transform; chip appears and is pointer-
+  transparent; leaving clears everything.
+
+  Evidence: test_themes.py 118 wrapper/static checks plus 540 internal browser
+  checks (10 themes x 54), 0 failures.
+
+15. v3.8 - INFO CHIP NEVER COVERS THE MAP; SCROLLBAR SIDE-BUG FIXED
+
+  Owner report: the hover info chip sat on top of the Layer Map, hiding the
+  circles under it.
+
+  Change: the chip is now fixed-positioned just OUTSIDE the map box - below the
+  legend by default, flipped above the map when the viewport is short - horizontally
+  centred on the hovered circle's column and clamped to the viewport. It stays
+  pointer-transparent, small (max 14rem wide) and wrapped to at most a few lines.
+
+  Side bug found while verifying: while the chip was a child of the map pane, showing
+  it stretched the pane's scrollable overflow on hover (scrollHeight 499 -> 666),
+  which summoned a vertical scrollbar and shrank the map box by 10 px - a second,
+  smaller source of on-hover resize. The chip is now moved to <body> level at init,
+  so it can never contribute to any pane's layout.
+
+  New per-theme suite check: the chip's rectangle never intersects the map box's
+  rectangle while hovered. Suite: 118 wrapper/static checks plus 550 internal
+  browser checks (10 themes x 55), 0 failures.
+
+16. v3.9 - OWNER BATCH: ONE PICKER, PARTS RECOVERY, STABLE MAP, HONEST GRAPH
+
+  File selection (priority 1): Browse and the save-to picker use the native OS
+  dialog only. The in-page browser is a fallback for when the native dialog
+  cannot be opened at all (e.g. no tkinter) - it no longer chains behind a
+  dismissed native dialog, and the 'o' hotkey is ignored while it is open.
+  Suite: dismissing the native dialog keeps every window closed; an unavailable
+  native dialog opens the in-page browser exactly once.
+
+  Parts to keep (priority 2): switching off the last active part snaps back and
+  explains with a recovery message instead of leaving a dead state; a new
+  'Restore defaults' button re-enables both parts without restarting; the two
+  switches and the button carry hover tooltips; the engine's hard error remains
+  as the last-resort guard.
+
+  Layer map scale (priority 3): sequin size and the fit loop reference the
+  file's TOTAL layer count, so toggling text encoder / main parts no longer
+  rescales the map. The map box (flex:none) and the legend row (fixed single
+  line) cannot be squeezed by pane overflow or legend text length - two real
+  squeeze sources found by measurement (the canvas collapsed to 642x0 once).
+  Suite: back-to-back draws with half and full layer sets give identical scale.
+
+  Difference-from-Original graph (priority 4): audited. The y-axis is the
+  plan-computed global relative tensor error from the same make_plan math the
+  writer uses; the self-test shows estimate == written bytes (delta 0). It is
+  an estimate, not a measurement, and tensor-level, not visual quality; a
+  caption under the chart now says exactly that, in all ten languages.
+
+  % tape ruler (priority 5): colour now derives from the active theme's accent
+  (color-mix) with theme text as ink, in every theme including Custom; the
+  suite asserts no theme shows the old fixed tan.
+
+  Extreme-target warning (priority 6): rewritten in ten languages - plain
+  wording, states plainly that size % and quality % are different measures and
+  that the result should be compared against the original before relying on it.
+
+  Evidence: test_themes.py 118 wrapper checks plus 620 browser checks
+  (10 themes x 62), 0 failures; engine self-test 111 passed / 0 failed /
+  2 skipped, unchanged.
+
+17. VERSIONING & BACKUP STRUCTURE (owner request, 2026-12-15)
+
+  The workspace now has an explicit rollback structure. Nothing that already
+  existed was moved or renamed except the two release ZIPs, which were first
+  copied into the v3.1 snapshot (see below); every launcher and test script
+  was checked for path references before the reorganisation:
+   - launchers are position-independent ("Start Model Workshop.bat" does
+     cd /d "%~dp0", start.sh uses dirname $0, launch.py uses __file__);
+   - the PyTorch environment lives outside the project
+     (%LOCALAPPDATA%\ModelWorkshop\env) and is shared by every version;
+   - the only outside reference found was test_themes.py ->
+     old-versions\ModelWorkshop-app-v3.0-baseline.zip, so that zip was left
+     exactly where it is.
+
+  Resulting layout (workspace root):
+    ModelWorkshop\            the CURRENT working build (only folder to launch)
+    ModelWorkshop\VERSION.txt what version it is
+    versions\README.txt       structure + exact restore instructions
+    versions\v3.0-baseline\   version 3.0, expanded from the untouched zip
+    versions\v3.1-2026-12-15\ version 3.1 as it was before the 3.2 batch,
+                              plus release-zips\ with the shipped 3.1 ZIPs
+    versions\v3.2-2026-12-15\ version 3.2 after the batch, verified green
+    old-versions\             the original v3.0 ZIP (kept; a test depends on it)
+    releases\                 distributable ZIPs of the current build only
+
+  Verified: the v3.0 expansion matches the ZIP's entries byte-for-byte in
+  size (index.html 182769, model_workshop.py 108161, ...). Restore proof:
+  the v3.1 snapshot was copied to a separate folder, launched from there,
+  answered /api/info as version 3.1 and quit cleanly (section 18 explains
+  why its self-test cannot be run from an arbitrary folder - a harness bug
+  that predates 3.2 and does not affect the app itself).
+
+18. v3.10 BATCH - APP VERSION 3.2 (owner's chosen improvements)
+
+  App version bumped 3.1 -> 3.2; README.txt and VERSION.txt updated.
+
+  Upload hygiene (engine): the drag-and-drop landing zone is swept at startup
+  as well as after every upload, files older than 24 h are dropped, and a
+  12 GB cap deletes the OLDEST files first - never anything touched in the
+  last 10 minutes, which may be an upload in flight or a running job's input.
+
+  Single-instance guard (engine): one server per folder. A lock file in
+  %LOCALAPPDATA%\ModelWorkshop\locks records the running server's port; a
+  second launch probes that port - a live server makes it refuse with a clear
+  message, a dead one (crash/kill) is taken over automatically. --force
+  overrides. The lock is removed on clean quit; temp copies (demo/tests) skip
+  bookkeeping entirely.
+
+  Estimate & curve cache (engine): /api/estimate and /api/curve memoise per
+  (file generation, spec, format, precision, metadata mode, DoHa opt-in);
+  the generation bumps on every load, so a new file can never inherit a stale
+  estimate. Measured on the real 734 MB file: first estimate 0.027 s, cached
+  0.005 s, identical values.
+
+  Chart hover readout (UI): hovering near a curve now shows the exact size %
+  and error % of the nearest plotted point (language-neutral numbers with
+  translated labels in all ten languages). Preset dots keep their own names;
+  drag/arrow-key behaviour is unchanged.
+
+  Path-escape bug found and fixed (engine self-test): the two child-process
+  checks injected the engine directory by string substitution into generated
+  Python source. A folder whose name follows a backslash with an escape-forming
+  letter (for example "v3.1-..." -> \v) corrupted the path, so running the
+  self-test from such a folder failed 2 checks (109/2) even though the build
+  was fine. The same injection also breaks on any path containing \U - i.e.
+  under C:\Users - which is why the frozen v3.1 snapshot's self-test shows
+  109/2 from almost any folder. The engine directory now travels via the
+  MW_ENGINE_DIR environment variable instead. Verified: 111/0/2 from the
+  ModelWorkshop folder AND from a folder literally named "v3.1-probe" (a
+  path carrying both triggers); before the fix the same code failed 2 checks
+  from the v3.1 snapshot folder (\v trigger) and from a C:\Users path (\U
+  trigger) - both reproduced, both fixed. Caveat for the frozen v3.1
+  snapshot: it still contains the harness bug, but the app itself is
+  unaffected - restore proof: the snapshot was copied elsewhere, launched,
+  answered /api/info as version 3.1 and quit cleanly, and it passed its full
+  self-test (111/0/2) from the very location it was snapshotted from.
+  Snapshots are frozen backups and were deliberately not patched.
+
+  Regression found after the first v3.2 snapshot and fixed before release:
+  the curve cache key built a tuple from the request's specs list, which the
+  frontend sends as a list of dicts - hashing it raised "TypeError:
+  unhashable type: 'dict'" on every /api/curve call, so after loading a file
+  the chart stayed empty and the readout showed dashes. The theme suite did
+  not catch it because demo mode answers the API client-side, and the first
+  workflow probe never called /api/curve; both gaps are closed now (the
+  workflow probe calls /api/curve with the frontend's exact payload shape and
+  loads a pure LoRA file - the reported scenario). The v3.2 snapshot and the
+  release ZIPs were rebuilt from the fixed build.
+
+  Verification of this batch (all on this machine, 2026-12-15):
+   - engine self-test: 111 passed / 0 failed / 2 skipped (unchanged)
+   - mutations: 11 of 11 caught
+   - matrix: 600 combinations, 0 unexpected (40 expected refusals)
+   - launcher: 44 passed / 0 failed
+   - themes: 118 wrapper + 620 browser checks (10 themes x 62), 0 failures
+   - guard+sweep probe (test-evidence\_v32_guard_probe.py): 12/12, including
+     second launch refused, stale-lock takeover, --force, cap rules
+   - real-file workflow probe (test-evidence\_v32_workflow_probe.py): 16/16 -
+     launched from the ModelWorkshop folder, loaded the real 280-layer file,
+     estimated, called /api/curve with the frontend's exact payload, shrunk
+     for real: 366,959,328 bytes = exactly 50.0% of the original, verified
+     from the saved file, measured error 0.49% (worst layer 47.2% at 50% -
+     the receipt reports it honestly), original file untouched, loaded a
+     pure LoRA file and re-ran curve+estimate on it, clean quit removed the
+     lock.
+
+  Still not tested on this machine (unchanged from section 9): the GPU/CUDA
+  processing path (this torch build has no CUDA). The estimate cache under a
+  load issued while an estimate is in flight is prevented by design (the
+  generation bumps synchronously at load start) but was not stress-tested.
+
+19. GPU VERIFICATION ON REAL HARDWARE (2026-12-15, owner's choice)
+
+  The owner installed the CUDA build through the documented path (launch.py
+  --install-cuda): PyTorch 2.11.0+cu128 into the private environment
+  (%LOCALAPPDATA%\ModelWorkshop\env). The system Python and its CPU build
+  were not touched. The launcher's GPU report confirmed: NVIDIA driver
+  621.24, RTX 5060 Ti 16 GB visible to PyTorch as cuda:0 (sm_120),
+  "GPU acceleration: READY".
+
+  What ran for real, on the GPU (evidence: test-evidence\_v32_selftest_gpu.txt
+  and _v32_workflow_probe_gpu.txt):
+   - engine self-test on the CUDA build: 109 passed, 0 failed, 2 skipped.
+     The GPU checks that section 1 could only simulate now ran for real and
+     passed: "GPU and CPU give the same result" (gpu 0.9633 vs cpu 0.9633,
+     device cuda:0, 0 fallbacks, 0 retries), "out of memory: retry once,
+     then finish that layer on the CPU" (call order cuda, cuda, cpu), and
+     "RTX 50-series gets the CUDA 12.8 (cu128) instructions". The 2 skips
+     are the safetensors-package checks: the private environment holds only
+     torch, so the official-package section is skipped there (the earlier
+     111/0/2 run used the system Python, which has safetensors). 0 failures
+     either way.
+   - full workflow probe on the GPU build: 16/16 - launched from the
+     ModelWorkshop folder, analyzed the real 280-layer file, estimated,
+     shrunk for real with device auto -> cuda: 366,959,328 bytes (exactly
+     50.0%), verified from the saved file; measured error 0.00494 on the GPU
+     vs 0.00494 on the CPU - identical to five decimals, differing only in
+     float arithmetic order, as expected. Original untouched, LoRA load +
+     curve + estimate fine, clean quit removed the lock.
+
+  Scope of this verification, stated honestly: it proves this GPU (RTX
+  5060 Ti) with this driver (621.24) and this PyTorch build (2.11.0+cu128,
+  Python 3.13). It cannot prove every user's combination; users without a
+  usable GPU keep the CPU path, which remains the most thoroughly tested
+  one. With the CUDA build installed, the launcher starts the app from the
+  private environment first, so normal launches use the GPU when available.
+  Reverting is one command (launch.py --reset-env or --install-cpu) and
+  touches nothing else.
+
+20. OWNER REFINEMENT BATCH - LEGEND, TAG BORDER, QUIET WARNING,
+    ESTIMATE CARD (2026-12-15, UI only; the engine is untouched)
+
+  Four owner requests, all implemented in index.html:
+
+  1. Layer map clarity. The low-error ring used --gold-2 and the medium
+     error ring --mid: two near-identical yellows. Error rings now follow
+     the same traffic-light triple used by the fidelity text:
+     --good (green) / --mid (amber) / --bad (red-pink), on every theme.
+     The legend now names what each channel encodes ("fill: brighter =
+     more kept", "ring: low / medium / high error", "hollow: dropped")
+     and the hint line states both encodings explicitly. All strings in
+     the 10 interface languages.
+
+  2. The "cropped corner" was real, in two layers. The file tag card
+     (.tagc) shaped its bevelled corners with a clip-path polygon, and a
+     CSS border cannot follow a clip-path - the 1px gold border vanished
+     along the two diagonals (the owner's first reference image). The
+     first fix made the border follow the bevels; the owner's follow-up
+     showed the bevelled shape itself still reads as cropped corners.
+     Final fix: the clip-path ticket shape is gone - the card now has
+     smooth rounded corners (border-radius), which the border follows
+     natively, so nothing is ever clipped or cut off. The tag identity
+     is kept (hole, fill gradient, gold outline). Simple mode adjusted.
+     Verified at 3x zoom (test-evidence\_zoom_tagcard2.png): complete
+     rounded outline, hole and badge intact. No other element in the
+     app combines clip-path with a border.
+
+  3. The extreme-compression note is no longer an amber alert box. It is
+     now one quiet sentence in muted text with a small hover/focus marker
+     carrying the full explanation - including the size-vs-quality
+     distinction - in the existing tooltip mechanism. Short text and full
+     detail were written for all 10 languages (ext_warn / ext_warn_detail).
+
+  4. Estimate Only no longer only repeats the live readout. The estimate
+     card (the part unique to the button, and copyable) gained a "Disk
+     saved" row: the absolute amount of storage the current target would
+     free, which nothing else in the interface shows. The card stays a
+     pre-run summary; the estimate-vs-measured distinction remains in the
+     preview note and the card title. The button still calls the read-only
+     /api/estimate route: no writes, no output file, original untouched.
+
+  Verification: theme suite 118/118 (10 themes x 62 checks + demo-mode
+  checks) with fresh screenshots; dark (midnight) and light (pink)
+  themes eyeballed at full size; the tag border at 3x zoom as above.
+  Stated honestly: the tooltip's hover/focus behaviour itself is not
+  pixel-captured by headless screenshots (no pointer in headless mode);
+  it uses the same .tipw mechanism already used by the options toggles.
+  The ring colours were checked via the legend swatches (the same CSS
+  variables the rings use) plus the suite's per-theme contrast checks.
+
+21. ACCESSIBILITY BATCH - SCREEN READER SUPPORT AND OPTIONAL
+    SPOKEN FEEDBACK (2026-12-15, UI only; the engine is untouched)
+
+  The owner asked for optional text-to-speech and screen-reader support.
+  Both were assessed before implementation (Web Speech API feasibility,
+  an audit of the existing ARIA state) and the full plan was approved.
+  No dependencies were added: the screen-reader fixes use native ARIA
+  that NVDA/Narrator consume, and the speech uses the browser's built-in
+  speechSynthesis with the voices already installed on the system.
+
+  1. Screen reader and keyboard correctness (no visual change). Every
+     toggle button now has an accessible name (aria-labelledby to its
+     label); path, folder-path, name-template, preset-name, text-size,
+     saturation, brightness, language, refine, metadata, collision and
+     device controls are labelled; the drawer, file browser and help
+     dialogs are linked to their titles, move focus in, trap Tab inside
+     and restore focus on close; the error box is now role="alert"; a
+     polite live region announces key events (file loaded, shrink start,
+     phase changes, completion with the key numbers, cancellation, the
+     extreme-compression warning); a skip link jumps to the main
+     content; the three panes are named landmarks; the layer-map canvas
+     carries a label. Tooltips, which live in CSS pseudo-content that
+     screen readers cannot see, gained a screen-reader text twin
+     (aria-describedby). The <html lang> attribute already followed the
+     interface language.
+
+  2. Layer map text alternative. The sequin map is inherently visual, so
+     below it sits a collapsed "Layer details (text)" disclosure: a real
+     table of the same data the canvas draws - every layer's name, kept
+     percentage, expected error and status - rendered from the same
+     estimate arrays the map uses and updated with every estimate.
+     Screen-reader users get the full per-layer data; sighted users get
+     a copyable reference.
+
+  3. Optional spoken feedback (TTS), off by default. A "Spoken feedback"
+     block in Settings > Display: on/off toggle, voice picker (the
+     system's installed voices), speech-rate slider (0.6x-1.6x) and a
+     test button. With it on, concise announcements fire for: file
+     loaded (name, layers, size), the estimate on demand, shrink start
+     (target), each phase, completion (before/after/saved, fidelity,
+     worst layer), cancellation, errors (interrupting) and the extreme
+     compression warning. Announcements follow the interface language
+     (25 new strings written for all 10 languages in this batch); speech
+     cancels when the tab is hidden; the queue manager never lets
+     announcements stack. The settings text states plainly: using NVDA
+     or Narrator? keep this off - your screen reader already announces
+     everything.
+
+  Verification: the theme suite gained 8 accessibility checks (skip
+  link, live region, role=alert, toggle naming, dialog labelling,
+  layer-table alternative, TTS block, named landmarks): 70 checks per
+  theme x 10 themes, 0 failures (evidence:
+  test-evidence\_v32_a11y_suite.txt). Live browser verification: the
+  accessibility tree names every control; the voice picker listed real
+  Windows voices; a real 700 MB / 280-layer file was loaded end-to-end
+  and the layer table rendered real per-layer rows; the phase
+  announcement fired during analysis; no console errors.
+
+  Stated honestly: NVDA and Narrator are not installed in this
+  environment, so their announcements could not be recorded here; the
+  markup follows the ARIA patterns both readers consume, and a
+  two-minute Narrator test script (Win+Ctrl+Enter) is provided for the
+  owner. TTS quality depends on the voices installed on each machine;
+  headless tests have no audio, so speech itself is feature-detected
+  and never asserted there. The sequin map remains visual by nature -
+  the text table is an equivalent of its data, not a replacement for
+  the picture.
+
+22. HOVER-TO-SPEAK - CURSOR AND FOCUS CONTEXTUAL SPEECH
+    (2026-12-15, UI only; the engine is untouched)
+
+  Owner follow-up on the spoken-feedback batch: the event
+  announcements were not what they had in mind. The request was
+  genuine cursor-based contextual speech - identify whatever the
+  pointer rests on - plus keyboard-focus parity, Microsoft David as
+  the preferred voice with graceful fallback, and the existing
+  screen-reader support kept intact (hover-to-speak is an addition,
+  not a replacement). No new dependencies: still the browser's
+  built-in speechSynthesis over the Windows-installed voices.
+
+  1. New "Hover to speak" toggle in Settings > Display, next to
+     "Speak events aloud". The two are independent: events narrate
+     async progress (load, phases, completion, errors) while hover
+     identifies controls under the pointer. Both share the voice
+     picker, the rate slider (0.6x-1.6x) and the test button.
+     speak() is now the raw voice; the event gate lives in
+     announce()/showAlert(), the hover gate in the pointer/focus
+     handlers, so either toggle works alone and the Test button
+     previews the voice regardless of the toggles.
+
+  2. Interaction as specified: after a 350 ms hover delay the element
+     under the cursor is identified and spoken; moving to another
+     element cancels the pending or ongoing speech and starts the new
+     one; staying on the same element never repeats (the resolved
+     element is remembered); decorative areas (string lights, plain
+     containers) resolve to nothing and stay silent; sweeping the
+     cursor across the UI only speaks what finally rests there.
+     Keyboard focus speaks immediately with the same descriptions
+     (focusin), so tab navigation gets identical information.
+
+  3. What is spoken per control type: buttons (name, plus on/off for
+     toggle switches), links, checkboxes (label + state), sliders
+     (label + current value; the rate slider as a multiple), selects
+     (label + chosen option), labels (their control), headings, list
+     items, table cells (column header + value, so layer-table rows
+     read "Kept, 100%"), tooltip markers (their explanation), the
+     layer-map canvas ("Layer map"), the fidelity chart (its
+     accessible label), paragraphs and note text (capped at 240
+     characters).
+
+  4. Microsoft David preference: the voice list now sorts Microsoft
+     David first, and the default selection prefers it whenever it is
+     installed. If a machine lacks David, the chain falls back to a
+     UI-language match, then the system default, then the first
+     installed voice - never a failure. The picker lists every
+     installed voice for manual override.
+
+  5. Translations: three new strings (hover label, on, off) in all
+     10 languages.
+
+  Verification: the suite gained 3 checks (hover toggle present and
+  named; describe() returns text for a button and a toggle; a
+  synthetic mouseover -> 350 ms timer -> speak() called with the
+  description): 73 checks per theme x 10 themes, 0 failures
+  (evidence: test-evidence\_v32_hover_suite.txt; an earlier run
+  caught and fixed a parameter-shadowing bug in which describe()
+  called its element argument instead of the translation function).
+  Live browser check: the toggle renders in the Spoken feedback
+  block and toggles without errors; the voice combobox lists
+  Microsoft David first with David selected.
+
+  Stated honestly: the audible result cannot be recorded headlessly -
+  final confirmation is on the owner's machine (hover a button with
+  the toggle on; David should name it). Event announcements remain
+  available under their own toggle; the owner can disable whichever
+  of the two they do not want.
+
+23. MOBILE / LAN-COMPANION BATCH (2026-12-15; engine untouched)
+
+  The owner asked for a fully functional mobile experience.
+  Assessment first, as requested: running the Python/torch engine
+  natively on Android/iOS would mean a full native rewrite plus an
+  embedded Python runtime - not practical here. The chosen
+  architecture (owner approved) is a LAN companion: the app was
+  already a web app, so a phone's browser becomes a secure remote
+  control while all compression runs on the desktop PC. Nothing
+  reaches the cloud; nothing leaves the local network; the engine
+  needed zero changes.
+
+  1. Server (model_workshop.py): new opt-in --lan flag. Default
+     stays localhost-only, so desktop behaviour is unchanged. With
+     --lan the server also binds 0.0.0.0, prints the phone/tablet
+     URL (http://<lan-ip>:<port>/?t=<token>) plus an honest note
+     that the link carries the access token and a firewall hint.
+     The DNS-rebinding host check now allows the machine's own LAN
+     address and nothing else; token auth still guards every route.
+     New token-gated GET /api/download streams a file to the phone -
+     but only the session's latest output or anything inside the
+     upload landing zone is offerable (anything else: 403).
+
+  2. Mobile UI (index.html; desktop rendering untouched - every rule
+     below is width-, orientation- or pointer-gated):
+     - Below 62rem the three panes stack top-to-bottom (the existing
+       behaviour, now with a sticky quick-nav bar: three 44px chips
+       - Your file / Preview / Shrink - pinned to the bottom, with
+       safe-area padding for notched phones, and body padding so
+       nothing hides behind it).
+     - Landscape phones/tablets (max-width 62rem + orientation
+       landscape): file and shrink sit side-by-side, preview spans
+       the full width below - a deliberate two-zone layout, not a
+       stretched desktop grid.
+     - Touch devices (pointer:coarse): Browse opens the phone's file
+       picker and uploads through the existing /api/upload pipeline
+       (bytes stream to the desktop's landing zone, then load); a
+       "Desktop folders" button reaches the existing folder browser;
+       the desktop-only native picker, reveal-in-explorer and
+       save-folder browse are hidden; the receipt gains a Download
+       button wired to /api/download; info tooltips toggle on tap;
+       sliders get a taller touch hit-area.
+     - viewport-fit=cover for notch handling; canvases already
+       redraw on resize, and rotation never reloads the page, so
+       file, theme, settings and progress survive rotation by
+       design.
+
+  3. Preserved core functionality: every engine feature is reachable
+     from the phone - adapter types, Parts to Keep, Text Encoder,
+     estimate, graph, layer map, progress, themes, simplified mode,
+     and the full accessibility layer (live regions, named controls,
+     TTS/hover-to-speak all work in the mobile browser; VoiceOver/
+     TalkBack consume the same ARIA markup).
+
+  Verification: the theme suite now also runs the whole check battery
+  at phone-portrait (390x844), phone-landscape (844x390) and tablet
+  (820x1080) window sizes, asserting no horizontal overflow,
+  quick-nav visibility, stacked panes in portrait, side-by-side
+  file+shrink with full-width preview in landscape; plus a
+  touch-class CSS check. The desktop-only "no page scroll" assertion
+  is now correctly gated to desktop widths (mobile scrolls vertically
+  by design). Result: 10 desktop themes x 74 checks + 76/77/76
+  mobile checks, 0 failures (evidence: test-evidence\
+  _v32_mobile_suite.txt). Server-side: an upload -> download
+  round-trip was verified byte-exact over HTTP; downloads outside the
+  allowlist answer 403, bad tokens 401, foreign Host headers 403
+  with --lan active. Live browser: desktop pixel-identical to before;
+  phone portrait, tablet, the drawer at 400px, nav-chip round-trip
+  scrolling and Escape-close were all verified interactively.
+
+  Stated honestly: the engine runs on the desktop - the phone is a
+  remote control, and a file living on the phone must be uploaded
+  over the LAN before it can be shrunk (large files take a few
+  minutes over Wi-Fi). LAN traffic is plain HTTP protected by the
+  token: fine for a home network, but the token is visible to anyone
+  sniffing that network. Real-device VoiceOver/TalkBack and real
+  Wi-Fi behaviour still need the owner's phone; the visual browser
+  cannot emulate an OS screen reader, and its presets have no
+  landscape phone viewport (landscape geometry is covered by the
+  headless suite runs instead).
+
+REPRODUCING
+  python model_workshop.py --self-test
+  python test_mutations.py            (all 11; or a subset by name)
+  python test_matrix.py               (600 combinations; --types to shard)
+  python test_launch.py
+  python test_themes.py               (needs headless Edge or Chrome)
