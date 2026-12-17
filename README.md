@@ -1,10 +1,11 @@
 # Model Workshop
 
-*Make AI adapters smaller. Keep every bit of their soul.*
+*Make AI adapters smaller - and show you exactly what it costs.*
 
-Model Workshop trims AI adapter files without losing their character,
-and every part of that work happens on your own computer. Nothing is
-uploaded, nothing is phoned home, nothing is peeked at.
+Model Workshop trims AI adapter files and measures, honestly and
+exactly, what each trim takes away. Every part of that work happens on
+your own computer. Nothing is uploaded, nothing is phoned home,
+nothing is peeked at.
 
 An adapter - a LoHa, LoRa or LoKr file - is a little add-on that
 teaches an AI image model a style, a character or a set of poses.
