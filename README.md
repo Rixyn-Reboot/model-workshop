@@ -24,7 +24,7 @@ silent losses: every number you see is measured, not guessed.
 - Maps every layer so you can see what was kept, reduced or dropped
 - Re-reads and checks every saved file before reporting success
 - Runs as a Windows desktop app and as a phone remote over your Wi-Fi
-- Seven color themes, ten interface languages, spoken results and a
+- Eleven color themes, ten interface languages, spoken results and a
   quiet mode
 
 ## The Outputs folder
@@ -130,10 +130,10 @@ and it says so when you ask instead of guessing.
 
 ## Colors, languages and sound
 
-- Ten color themes, switchable at any time: Pink Glam, Midnight Glam
+- Eleven color themes, switchable at any time: Pink Glam, Midnight Glam
   (the default - dark plum with hot pink and gold), Ruby Velvet,
   Peach Fizz, Emerald Salon, Noir Deco, Pearl Deco, Lilac Dream,
-  Cotton Candy and Sapphire Crown.
+  Cotton Candy and Sapphire Crown in light and dark versions.
 - The color wheel builds your own theme: pick any accent color, choose
   how strong and bright it is, and pick a dark or light base.
 - Ten interface languages: English, Spanish, French, German,
