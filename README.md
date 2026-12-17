@@ -83,13 +83,12 @@ see of your graphics card.
 
 ## Seeing what a shrink costs
 
-A number asks you to trust it; a picture lets you look for yourself.
-Every panel below was rendered on one machine with one setup: same
-base model, same seed, same prompt, same sampler - only the adapter
-file changes.
-For the character shots there is a control panel that halves the file
-without cutting its rank, so size and structure damage can be told
-apart.
+These side-by-side panels answer one question: what does a smaller
+adapter do to the picture it draws? Every panel below was rendered on
+one machine with one setup - same base model, same seed, same prompt,
+same sampler - and only the adapter file changes. For the character
+shots, one panel comes from halving the file without cutting its
+rank, so size damage and structure damage can be told apart.
 
 ### A character adapter, four ways
 
