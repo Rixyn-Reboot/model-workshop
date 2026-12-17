@@ -85,15 +85,15 @@
 ## 9. Job C: "Color Theme" redesign (UI only; do not change the page layout)
 - **Rename** the drawer tab "Look" to **Color Theme** (all 10 languages). Move text size, language, effects and reset into a new **Display** tab so the name stays accurate. Keep the Options tab.
 - **Nine themes plus Custom, one hue family each:**
-  - **Midnight Glam** (default, dark): plum with hot pink and gold, bg `#14091a`, accent `#ff4fb2`.
-  - **Pink Glam** (light): bubblegum, bg `#ffd9ec`, accent `#f0187c`.
-  - **Ruby Velvet** (dark): crimson with gold, bg `#1a0408`, accent `#ff3355`.
-  - **Peach Fizz** (light): coral, bg `#ffdcc4`, accent `#ff6a35`.
-  - **Emerald Salon** (dark): deep green, bg `#03130d`, accent `#2ee6a6`, gold metal.
-  - **Cotton Candy** (light): sky blue with pink, bg `#cfeeff`, accent `#ff4f9a`, aqua metal.
-  - **Noir Deco** (dark): black with gold, silver metal, accent `#f0c14b`.
-  - **Pearl Deco** (light): champagne and bronze, bg `#efe2c8`, accent `#9a6a12`.
-  - **Lilac Dream** (light): violet, bg `#e4d6ff`, accent `#7c3aed`, lavender-silver metal.
+  - **Midnight Run** (default, dark): plum with hot pink and gold, bg `#14091a`, accent `#ff4fb2`.
+  - **Pink Power-Up** (light): bubblegum, bg `#ffd9ec`, accent `#f0187c`.
+  - **Ruby Combo** (dark): crimson with gold, bg `#1a0408`, accent `#ff3355`.
+  - **Peach Bartop** (light): coral, bg `#ffdcc4`, accent `#ff6a35`.
+  - **1-UP** (dark): deep green, bg `#03130d`, accent `#2ee6a6`, gold metal.
+  - **Candy Cabinet** (light): sky blue with pink, bg `#cfeeff`, accent `#ff4f9a`, aqua metal.
+  - **Black Tie Break** (dark): black with gold, silver metal, accent `#f0c14b`.
+  - **Pearl Jackpot** (light): champagne and bronze, bg `#efe2c8`, accent `#9a6a12`.
+  - **Lilac Warp Zone** (light): violet, bg `#e4d6ff`, accent `#7c3aed`, lavender-silver metal.
   - **Sapphire Crown (Light)**: royal blue, bg `#dce7fb`, accent `#1d4ed8`, gold metal.
   - **Sapphire Crown (Dark)**: royal blue night, bg `#0b1533`, accent `#4f7df2`, same gold metal.
   - **Custom:** keep the existing colour wheel, saturation/brightness sliders and dark/light base exactly as they are.
