@@ -129,13 +129,15 @@ hairstyle and softens the face.
 ### The sizes you can reach
 
 The file tested here stores every number at full 32-bit precision.
-The same numbers at half precision make a file half the size and
-almost no difference - that is why 50% matches the original. Going
-smaller means removing parts of the adapter, and that is where the
-character drifts: 35% is already visible in the panels above. So the
-sizes worth trusting are 50%, 35% and below; there is no faithful
-60-90% option, and the tool says so instead of guessing. The app
-shows the measured cost of each option before you save.
+Halving that precision is like rounding a number - writing 3.14159265
+as 3.14: half the digits, almost nothing lost in practice, and the
+note half as long. That is why 50% matches the original. Going smaller
+than that removes real parts of the adapter, like cropping a photo:
+the scene still reads, but content is gone - and at 35% that loss is
+already visible in the panels above. So the sizes worth trusting are
+50%, 35% and below; there is no faithful 60-90% option, and the tool
+says so instead of guessing. The app shows the measured cost of each
+option before you save.
 
 ## Themes, languages and speech
 
