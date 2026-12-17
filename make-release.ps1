@@ -34,9 +34,19 @@ foreach ($t in 'mw-a11y-test.mjs', 'mw-phone-test.mjs', 'mw-cloudwatch-test.mjs'
   if ($rc -ne 0) { throw "$t failed - refusing to build a release" }
 }
 
+Write-Host '== gate: runtime engine freshness =='
+$stampPath = Join-Path $stage 'runtime\_internal\mw-engine-stamp.json'
+$srcHash = (Get-FileHash (Join-Path $ws 'ModelWorkshop\model_workshop.py') -Algorithm SHA256).Hash
+$stamped = $null
+if (Test-Path $stampPath) {
+  try { $stamped = (Get-Content $stampPath -Raw | ConvertFrom-Json).engine_sha256 } catch { $stamped = $null }
+}
+if (-not $stamped) { throw 'runtime engine stamp missing - run stamp-runtime.ps1 after building the PyInstaller runtime' }
+if ($stamped -ne $srcHash) { throw 'engine source changed since the runtime was stamped - rebuild the PyInstaller runtime, then run stamp-runtime.ps1' }
+
 Write-Host '== build desktop exe =='
 Push-Location (Join-Path $ws 'Model Workshop - Tauri')
-cmd /c 'call C:\BuildTools\VC\Auxiliary\Build\vcvars64.bat && npx tauri build' | Select-Object -Last 2 | ForEach-Object { Write-Host $_ }
+cmd /c 'call C:\BuildTools\VC\Auxiliary\Build\vcvars64.bat && npx tauri build 2>&1' | Select-Object -Last 2 | ForEach-Object { Write-Host $_ }
 $rc = $LASTEXITCODE
 Pop-Location
 if ($rc -ne 0) { throw 'tauri build failed' }

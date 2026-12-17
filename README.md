@@ -237,6 +237,9 @@ analytics and no telemetry.
 - make-release.ps1: builds the Windows release zip - runs the tests
   first, rebuilds the exe, refreshes the page embedded in the engine
   runtime, and verifies the finished zip against the sources
+- stamp-runtime.ps1: stamps the engine source hash into the runtime
+  bundle, so the release script can refuse a zip when the engine
+  changed after the runtime was built
 - MODEL_WORKSHOP_DESIGN_BRIEF.md: the design brief
 
 ## Version 3.3 highlights
