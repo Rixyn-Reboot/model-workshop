@@ -128,15 +128,13 @@ hairstyle and softens the face.
 
 ### The sizes you can reach
 
-The file tested here stores every number at full 32-bit precision.
-Halving that precision is like the studio master and the CD release
-of the same song: half the storage, and a difference only a critical
-listener would notice. That is why 50% matches the original. Going smaller
-than that removes real parts of the adapter, like cropping a photo:
-the scene still reads, but content is gone - and at 35% that loss is
-already visible in the panels above. So 50% is the size that keeps the character, and everything below it
-starts removing real content - the panels above show 35% already
-drifting. Between 50% and 100% the engine has nothing honest to offer,
+The file tested here stores every number at full precision.
+Halving that precision is like saving a photo at a lighter quality
+setting: same picture, half the storage, no visible difference. That
+is why 50% matches the original. Going smaller than that is like
+cropping the photo: the scene still reads, but parts are really
+gone - and at 35% the loss is already visible in the panels above.
+Between 50% and 100% the engine has nothing honest to offer,
 and it says so when you ask instead of guessing. Each option shows
 its measured cost in the app before you save.
 
