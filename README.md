@@ -258,5 +258,6 @@ analytics and no telemetry.
 - Faster preset switching with cached estimates
 - Fidelity chart shows exact size and error on hover
 
-Built with care by Rixyn (github.com/Rixyn-Reboot). This repository is
-private for now; a license will be chosen before any public release.
+Built with care by Rixyn (github.com/Rixyn-Reboot), with AI assistance
+from Claude and Qwen4. This repository is private for now; a license
+will be chosen before any public release.
