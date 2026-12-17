@@ -134,7 +134,7 @@ and it says so when you ask instead of guessing.
   (the default - dark plum with hot pink and gold), Ruby Velvet,
   Peach Fizz, Emerald Salon, Noir Deco and Pearl Deco.
 - Ten interface languages: English, Spanish, French, German,
-  Portuguese, Italian, Russian, Japanese, Korean and Chinese. Menus,
+  Portuguese, Italian, Ukrainian, Japanese, Korean and Chinese. Menus,
   charts and spoken results all follow the choice.
 - Speech: the app can read results aloud using your system's voice.
   English works offline for everyone, out of the box. Other languages

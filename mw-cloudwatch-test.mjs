@@ -24,7 +24,7 @@ function makeEnv(blockSrc, voices){
   const fakeSetTimeout = (fn) => { const id = nextId++; timers[id] = fn; return id; };
   const fakeClearTimeout = (id) => { delete timers[id]; };
   const fireWatchers = () => { const cbs = Object.values(timers); timers = {}; cbs.forEach(cb => cb()); };
-  const LANG_TAG = {en:'en-US', es:'es-ES', fr:'fr-FR', de:'de-DE', pt:'pt-BR', it:'it-IT', ru:'ru-RU', ja:'ja-JP', ko:'ko-KR', zh:'zh-CN'};
+  const LANG_TAG = {en:'en-US', es:'es-ES', fr:'fr-FR', de:'de-DE', pt:'pt-BR', it:'it-IT', uk:'uk-UA', ja:'ja-JP', ko:'ko-KR', zh:'zh-CN'};
   const TTS = { ok: true, voices: voices.slice() };
   const S = { lang: 'en', set: { a11y: { voice: '', rate: 100, vol: 100 } } };
   const setLive = (m) => liveMsgs.push(m);

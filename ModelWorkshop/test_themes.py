@@ -257,7 +257,7 @@ def static_tests():
                 ('id="scale"', 'id="lang"', 'id="fxSpark"', 'id="resetSet"'))
     check("text size, language, effects and reset are in the Display tab", moved)
     check("old swatch CSS gone", 'class="sw"' not in html and ".sw{" not in html)
-    langs = ["en", "es", "fr", "de", "pt", "it", "ru", "ja", "ko", "zh"]
+    langs = ["en", "es", "fr", "de", "pt", "it", "uk", "ja", "ko", "zh"]
     for key in ("tab_look", "tab_disp", "set_avail", "th_ruby", "th_emerald", "th_peach"):
         present = sum(1 for lg in langs if re.search(rf'\b{lg}:\{{.*?\b{key}:"[^"]+"', html, re.S))
         # the dictionary blocks are language objects; simpler: count occurrences of key:" with a value

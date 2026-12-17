@@ -112,7 +112,7 @@
 - **Shortcuts:** O, Ctrl+Enter, ←/→, 1–9, T, comma, ?.
 - **Options:** quality boost, metadata (keep / light / none), parts to keep (text encoder, main), output name template (`{name}`, `{tag}`), if-exists behaviour, open folder when done, verification, device with GPU report and copyable fix command, DoRA opt-in, copy as command line, compact layout, calm mode, remember choices.
 - **Animated title (preserve exactly):** `h1 em` has a gold→pink shimmering gradient, `animation: shine 7s linear infinite`, `background-size: 250%`, italic. Only the words change: "Model" is plain, "*Workshop*" is the animated word. Never alter the `h1`, `h1 .ai`, `h1 em` or `@keyframes shine` CSS; diff them before and after any change.
-- **Languages (accurate, English default):** English, Español, Français, Deutsch, Português (Brasil), Italiano, Русский, 日本語, 한국어, 简体中文. Interface text is translated; technical log messages stay English. Keep strings short.
+- **Languages (accurate, English default):** English, Español, Français, Deutsch, Português (Brasil), Italiano, Українська, 日本語, 한국어, 简体中文. Interface text is translated; technical log messages stay English. Keep strings short.
 - **Demo mode:** if `/api/info` fails (itch.io or `file://`), use the built-in mock and show a "demo" pill. The demo example must be a plain LoHa, not DoHa, because DoHa would be locked.
 
 ## 11. API (JSON, token-guarded)

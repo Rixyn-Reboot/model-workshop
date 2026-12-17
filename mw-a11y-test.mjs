@@ -22,7 +22,7 @@ console.log('1) all 4 blocks extracted + parse OK');
 // ---- 2. speak() env factory ----
 function speakEnv(blockSrc){
   const liveMsgs = [], queue = [];
-  const LANG_TAG = {en:'en-US', es:'es-ES', fr:'fr-FR', de:'de-DE', pt:'pt-BR', it:'it-IT', ru:'ru-RU', ja:'ja-JP', ko:'ko-KR', zh:'zh-CN'};
+  const LANG_TAG = {en:'en-US', es:'es-ES', fr:'fr-FR', de:'de-DE', pt:'pt-BR', it:'it-IT', uk:'uk-UA', ja:'ja-JP', ko:'ko-KR', zh:'zh-CN'};
   const TTS = { ok: true, voices: [] };
   const S = { lang: 'en', set: { a11y: { voice: '', rate: 100, vol: 100 } } };
   const setLive = (m) => liveMsgs.push(m);
