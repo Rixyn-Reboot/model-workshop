@@ -17,8 +17,6 @@ Model Workshop shrinks them to a size or quality of your choice and
 tells you what that choice costs before you save. No guessing and no
 silent losses: every number you see is measured, not guessed.
 
-Current version: 3.3
-
 ## What it does
 
 - Reads adapter files layer by layer
@@ -256,3 +254,5 @@ analytics and no telemetry.
 Built with care by Rixyn (github.com/Rixyn-Reboot), with AI assistance
 from Claude and Qwen4. This repository is private for now; a license
 will be chosen before any public release.
+
+> Current version: `3.3`
