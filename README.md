@@ -101,8 +101,8 @@ apart.
 At this seed both 350 MB files match the original: same face, same
 chest strap, same collar star. The 35% panel is where the costume
 starts changing - the strap becomes a shoulder cord, the background
-greys, the star changes shape - but the character still reads as
-himself. Below 35% expect real damage.
+greys, the star is duplicated and changes to a more noticeable shape
+- but the character still reads as himself. Below 35% expect real damage.
 
 One caveat: small differences change with the seed. Another seed
 showed a uniform difference at the 50% rank-cut panel that this seed
