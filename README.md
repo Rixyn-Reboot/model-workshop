@@ -117,6 +117,30 @@ hairstyle and softens the face.
 
 <img src="previews/portrait_seed42_strip.jpg" width="900" alt="Three-panel strip: the original 700 MB portrait of a dark-haired character, the 50 percent shrink at 350 MB, and the 35 percent shrink at 245 MB; the 35 percent panel changes the hairstyle and softens the face">
 
+### A DoHa adapter, shrunk three ways
+
+The panels below use a different file type: a **DoHa** adapter (LoHa with
+DoRA scaling), trained on NoobAI-XL and tested here on Illustrious XL. The
+recipe is the same as the character tests above - one base model, one seed
+(42), one prompt, one sampler (dpmpp_2m / karras, 28 steps, cfg 6.0,
+832x1216) - and only the adapter file changes between panels. Panel 1 has no
+adapter at all.
+
+<img src="previews/doha_4panel.jpg" width="900" alt="Four-panel strip with captions naming the file type: panel 1 no adapter, base model only; panel 2 DoHa (LoHa + DoRA scaling) original, 247 MB; panel 3 DoHa 50 percent precision-halved, 123 MB; panel 4 DoHa 35 percent shrunk, 86 MB. The ornate jeweled circlet from the adapter appears in panels 2 to 4 and its design simplifies by panel 4">
+
+At this seed the 50% and 35% files keep the adapter's character styling - the
+jeweled circlet, the rich goldwork - while the original's closed-eyed pose is
+the first thing to go. By 35% the circlet simplifies to a band with gems, but
+the character still reads as herself. The 50% file halves storage precision
+only; the 35% file also reduces the DoRA vectors, which is why the engine asks
+for an explicit opt-in (`--allow-dora-reduction`) before doing it.
+
+One environment note, plainly: while producing these panels we found the copy
+of the base model in ComfyUI's checkpoints folder was damaged - three quarters
+of its UNet weights were zeros - and renders made from it came out as static.
+The intact copy from ComfyUI-Shared is in use now; the damaged file is kept
+beside it as `illustriousXL_v01_corrupt.bak`.
+
 ### The sizes you can reach
 
 The file tested here stores every number at full precision.
