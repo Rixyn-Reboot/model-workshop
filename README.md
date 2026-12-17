@@ -130,10 +130,10 @@ and it says so when you ask instead of guessing.
 
 ## Colors, languages and sound
 
-- Nine color themes, switchable at any time: Pink Glam, Midnight Glam
+- Ten color themes, switchable at any time: Pink Glam, Midnight Glam
   (the default - dark plum with hot pink and gold), Ruby Velvet,
-  Peach Fizz, Emerald Salon, Noir Deco, Pearl Deco, Lilac Dream and
-  Cotton Candy.
+  Peach Fizz, Emerald Salon, Noir Deco, Pearl Deco, Lilac Dream,
+  Cotton Candy and Sapphire Crown.
 - The color wheel builds your own theme: pick any accent color, choose
   how strong and bright it is, and pick a dark or light base.
 - Ten interface languages: English, Spanish, French, German,

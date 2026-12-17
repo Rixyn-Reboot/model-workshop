@@ -3,7 +3,7 @@
 Job C tests: the "Color Theme" redesign.
 
 Part 1 - static checks on index.html (no browser needed):
-  * nine themes + Custom, each theme block defines the full variable set;
+  * ten themes + Custom, each theme block defines the full variable set;
   * the accent/background colours match the brief;
   * the minimum pairwise colour distance of the old themes vs the new ones;
   * the animated title CSS is byte-identical to the v3.0 baseline;
@@ -11,7 +11,7 @@ Part 1 - static checks on index.html (no browser needed):
 
 Part 2 - browser checks, headless Edge against the REAL server (a temp copy of
 the app folder with an instrumented index.html):
-  * every theme changes the root variables; nine distinct accents/backgrounds;
+  * every theme changes the root variables; ten distinct accents/backgrounds;
   * string-light pseudo-elements exist and calm mode stops them;
   * no JS errors, no page scroll at 1366x768;
   * a screenshot of every theme.
@@ -63,7 +63,7 @@ THEME_VARS = ["--bg", "--glow1", "--glow2", "--grid", "--panel", "--panel-2", "-
               "--accent-soft", "--gold", "--gold-2", "--gold-ink", "--gold-line", "--good", "--mid",
               "--bad", "--spark", "--shadow", "--tape", "--tape-ink"]
 
-NAMED = ["midnight", "pink", "ruby", "peach", "emerald", "candy", "noir", "pearl", "lilac"]
+NAMED = ["midnight", "pink", "ruby", "peach", "emerald", "candy", "noir", "pearl", "lilac", "sapphire"]
 
 BRIEF_COLORS = {  # id: (bg, accent)
     "midnight": ("#14091a", "#ff4fb2"), "pink": ("#ffd9ec", "#f0187c"),
@@ -71,6 +71,7 @@ BRIEF_COLORS = {  # id: (bg, accent)
     "emerald": ("#03130d", "#2ee6a6"), "candy": ("#cfeeff", "#ff4f9a"),
     "noir": (None, "#f0c14b"), "pearl": ("#efe2c8", "#9a6a12"),
     "lilac": ("#e4d6ff", "#7c3aed"),
+    "sapphire": ("#dce7fb", "#1d4ed8"),
 }
 
 # v3.0 (old) theme colours, for the distance comparison
@@ -117,7 +118,7 @@ def static_tests():
 
     print("\n== static: theme blocks ==")
     blocks = theme_blocks(html)
-    check("all nine theme blocks present", all(t in blocks for t in NAMED),
+    check("all ten theme blocks present", all(t in blocks for t in NAMED),
           f"missing: {[t for t in NAMED if t not in blocks]}")
     check("default selector is :root,[data-theme=\"midnight\"]",
           ':root,[data-theme="midnight"]' in html)
@@ -158,7 +159,7 @@ def static_tests():
     n_pool, n_acc, n_cent = metric(new_pairs)
     note(f"old themes (6): pooled min distance {o_pool:.1f}, accent min {o_acc:.1f}, "
          f"theme-centroid min {o_cent:.1f}")
-    note(f"new themes (9): pooled min distance {n_pool:.1f}, accent min {n_acc:.1f}, "
+    note(f"new themes (10): pooled min distance {n_pool:.1f}, accent min {n_acc:.1f}, "
          f"theme-centroid min {n_cent:.1f}")
     note("the pooled number includes the fixed dark backgrounds clustering together; with three "
          "more themes the minimum is expected to shrink. The per-theme metrics below are the fair ones.")
@@ -232,10 +233,10 @@ def static_tests():
     check("root fallback shine follows the theme accents",
           "--shine-a:var(--accent-2);--shine-b:var(--gold-2);--shine-c:var(--accent-3);" in html)
     for tid, hexes in (("pink", "#c40e64"), ("peach", "#e04e1a"), ("candy", "#e33183"),
-                       ("pearl", "#7a520c"), ("lilac", "#6021c0")):
+                       ("pearl", "#7a520c"), ("lilac", "#6021c0"), ("sapphire", "#173da8")):
         check(f"{tid} carries its own coordinated shine colours",
               f"--shine-a:{hexes};" in html)
-    for tid in ("midnight", "pink", "ruby", "peach", "emerald", "candy", "noir", "pearl", "lilac"):
+    for tid in ("midnight", "pink", "ruby", "peach", "emerald", "candy", "noir", "pearl", "lilac", "sapphire"):
         m = _re.search(r'\[data-theme="%s"\]\{([^}]*)\}' % tid, html, _re.S)
         check(f"{tid} block defines the accent pair the fallback needs",
               m is not None and "--accent-2:" in m.group(1) and "--gold-2:" in m.group(1))
@@ -274,7 +275,7 @@ window.addEventListener('unhandledrejection',function(e){window.__mwErrs.push('r
 RUNNER = r"""
 /* ---- injected test runner (Job C) ---- */
 (function(){
-  var IDS = ['midnight','pink','ruby','peach','emerald','candy','noir','pearl','lilac','custom'];
+  var IDS = ['midnight','pink','ruby','peach','emerald','candy','noir','pearl','lilac','sapphire','custom'];
   var R = {pass:0, fail:[], info:{}};
   function ok(name, cond, detail){ if (cond) R.pass++; else R.fail.push(name + (detail ? ' :: ' + detail : '')); }
   function v(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
@@ -307,7 +308,7 @@ RUNNER = r"""
         await until(function(){ return S.est && S.est.ld && seqLay; }, 6000);
       }
       if (!S.file) await bootDemo();
-      ok('10 theme cards', document.querySelectorAll('#themes .th').length === 10,
+      ok('11 theme cards', document.querySelectorAll('#themes .th').length === 11,
          '' + document.querySelectorAll('#themes .th').length);
       ok('3 drawer tabs', document.querySelectorAll('.tabs button').length === 3);
       ok('Display pane exists', !!document.getElementById('paneDisp'));
@@ -323,16 +324,16 @@ RUNNER = r"""
       IDS.forEach(function(id){ S.theme = id; applyTheme(); snaps[id] = snap();
         var tel = document.querySelector('.tape');
         tapeF[id] = tel ? getComputedStyle(tel).fill : 'none'; });
-      ok('switching each theme changes the root variables (10 distinct snapshots)',
-         new Set(Object.values(snaps)).size === 10, JSON.stringify(snaps).slice(0, 200));
+      ok('switching each theme changes the root variables (11 distinct snapshots)',
+         new Set(Object.values(snaps)).size === 11, JSON.stringify(snaps).slice(0, 200));
       ok('the % tape ruler follows the active theme (no fixed tan)',
          Object.values(tapeF).every(function(f){ return f !== 'rgb(233, 209, 154)' && f !== 'none'; }) &&
          new Set(Object.values(tapeF)).size >= 8, JSON.stringify(tapeF));
       var named = IDS.filter(function(x){ return x !== 'custom'; });
       var acc = {}, bgs = {};
       named.forEach(function(id){ S.theme = id; applyTheme(); acc[id] = v('--accent'); bgs[id] = v('--bg'); });
-      ok('nine distinct accents', new Set(Object.values(acc)).size === 9, JSON.stringify(acc));
-      ok('nine distinct backgrounds', new Set(Object.values(bgs)).size === 9, JSON.stringify(bgs));
+      ok('ten distinct accents', new Set(Object.values(acc)).size === 10, JSON.stringify(acc));
+      ok('ten distinct backgrounds', new Set(Object.values(bgs)).size === 10, JSON.stringify(bgs));
       // real click path: clicking a card must switch the theme
       document.querySelector('#themes .th[data-id="pink"]').click();
       ok('clicking a card switches the theme', document.documentElement.dataset.theme === 'pink');
