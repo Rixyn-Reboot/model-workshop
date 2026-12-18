@@ -62,19 +62,11 @@ production scale:
   actually in use.
 
 
-About the hardware, plainly: the PyTorch bundled with this build -
-like the standard Windows install - is a CPU-only build, so every run
-above was performed on the CPU. This machine does carry an NVIDIA
-GeForce RTX 5060 Ti with 16 GB of video memory, and the engine is
-ready for it: it reports GPU memory live during a run, retries a layer
-on the CPU if video memory ever runs short, and gives a clear error
-with instructions instead of silently pretending a GPU is working when
-it is not. To enable GPU acceleration from source, run
-`python launch.py --install-cuda`; RTX 50-series cards need a PyTorch
-built for CUDA 12.8 (the "cu128" index), which the standard Windows
-PyTorch install does not include. Whenever you are curious,
-`python model_workshop.py --gpu-info` prints exactly what PyTorch can
-see of your graphics card.
+**Hardware.** The bundled PyTorch is CPU-only, so every run above was
+performed on CPU. To enable GPU acceleration from source, run
+`python launch.py --install-cuda`; RTX 50-series cards need the
+"cu128" PyTorch index. `python model_workshop.py --gpu-info` prints
+exactly what PyTorch can see of your graphics card.
 
 ## Shrink cost analysis
 
