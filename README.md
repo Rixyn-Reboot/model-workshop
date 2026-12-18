@@ -110,7 +110,7 @@ hairstyle and softens the face.
 
 <img src="previews/portrait_seed42_strip.jpg" width="900" alt="Three-panel strip: the original 700 MB portrait of a dark-haired character, the 50 percent shrink at 350 MB, and the 35 percent shrink at 245 MB; the 35 percent panel changes the hairstyle and softens the face">
 
-### The sizes you can reach
+### What the sizes mean
 
 The file tested here stores every number at full precision.
 Halving that precision is like saving a photo at a lighter quality
