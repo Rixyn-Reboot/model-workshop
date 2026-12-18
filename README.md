@@ -171,7 +171,7 @@ icon stops the app and the engine completely.
   download the app.
 - From source: Python 3.10 or newer and PyTorch.
 
-## How to use it
+## Using the app
 
 1. Open Model Workshop and pick your adapter file.
 2. Choose a size or quality target and check the numbers: size,
@@ -179,7 +179,7 @@ icon stops the app and the engine completely.
 3. Save. The app re-reads and verifies every output before it
    reports done.
 
-## How to run it
+## Install and run
 
 Self-contained: download the zip from Releases, unzip it, and
 double-click Model Workshop.exe.
