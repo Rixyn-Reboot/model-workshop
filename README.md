@@ -132,10 +132,7 @@ live.
 
 ## Colors, languages and sound
 
-- Eleven color themes, switchable at any time: Midnight Run
-  (the default - dark plum with hot pink and gold), Bubblegum Bliss,
-  Ruby Rapture, Peach Euphoria, 1-UP, Cotton Candy, Raven's Gold,
-  Champagne Hour, Lilac Lark and Sapphire Crown in light and dark versions.
+- Eleven color themes, switchable at any time (default: Midnight Run).
 - The color wheel builds your own theme: pick any accent color, choose
   how strong and bright it is, and pick a dark or light base.
 - Ten interface languages: English, Spanish, French, German,
