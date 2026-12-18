@@ -196,12 +196,10 @@ That opens the browser interface. The Windows desktop app lives in the
 
 ## Using it from your phone
 
-Phone access is off by default. Open Settings and turn on "Phone
-access (Wi-Fi)" in the Options tab; the app then shows a link and a
-QR code. Scan it with your phone's camera while the phone shares your
-Wi-Fi. The phone page is protected by a one-time token and is not
-reachable from the internet. Your files never move to the phone; all
-shrinking happens on the PC, where your files live.
+Phone access is off by default. Turn on "Phone access (Wi-Fi)" in
+Settings (Options tab), then scan the QR code the app shows with your
+phone's camera while both devices share the same Wi-Fi. The page is
+protected by a one-time token and is not reachable from the internet.
 
 ## Privacy
 
