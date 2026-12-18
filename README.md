@@ -139,9 +139,10 @@ live.
   Portuguese, Italian, Ukrainian, Japanese, Korean and Chinese. The
   whole interface - menus, charts and spoken results - follows the
   selection.
-- Speech: results read aloud with the system voice; English offline out
-  of the box, other languages via voice packs from Windows Settings
-  (Time & Language → Speech). Phones use the phone's own voice.
+- Speech: the app can read results aloud with your system's voice.
+  English works right away. Other languages need a voice pack: add one
+  in Windows Settings (Time & Language → Speech) and the app uses it.
+  On a phone it uses the phone's voice.
 - Quiet mode: the "No animation" switch turns animations and
   decorations off, and the app also follows the Windows reduced-motion
   setting. The fidelity bulbs and the finish celebration can each be
