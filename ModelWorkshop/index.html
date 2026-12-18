@@ -401,6 +401,9 @@ main{display:grid;grid-template-columns:minmax(14.5rem,18rem) minmax(0,1fr) minm
 .rc{display:flex;gap:.5rem;align-items:center;padding:.4rem .6rem;border-radius:.7rem;border:1px solid var(--line);background:var(--panel-2);cursor:pointer;font-size:.8rem;text-align:left;color:var(--text);width:100%}
 .rc:hover{border-color:var(--gold)}.rc small{color:var(--faint);font:.66rem var(--mono);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:11rem}
 .rc span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+select.rcSel{width:100%;padding:.45rem .55rem;border-radius:.7rem;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-size:.8rem;font-family:inherit}
+select.rcSel:focus{border-color:var(--gold);outline:none}
+select.rcSel option{background:var(--panel-2);color:var(--text)}
 /* the tag was a clip-path ticket shape with bevelled corners. A CSS border cannot
    follow a clip-path (it vanished along the diagonals), and the bevels themselves
    read as cropped corners. It is now a plain card with smooth rounded corners: the
@@ -1553,7 +1556,7 @@ document.addEventListener('click', e => {
 // ---------------------------------------------------------------- settings
 function loadSettings(){
   let saved = null;
-  try { const o = JSON.parse(localStorage.getItem('modelworkshop1') || localStorage.getItem('lohashrinker3') || '{}'); const {set, recent, ...rest} = o; Object.assign(S, rest); if (set) Object.assign(S.set, set); S.recent = recent || []; saved = o; } catch(e) {}
+  try { const o = JSON.parse(localStorage.getItem('modelworkshop1') || localStorage.getItem('lohashrinker3') || '{}'); const {set, recent, ...rest} = o; Object.assign(S, rest); if (set) Object.assign(S.set, set); S.recent = (recent || []).filter((p, i, a) => a.findIndex(q => base(q) === base(p)) === i); saved = o; } catch(e) {}
   if (!saved || !saved.lang){ const nav = (navigator.language || 'en').toLowerCase();
     S.lang = Object.keys(LANGS).find(k => nav === k || nav.startsWith(k + '-')) || 'en'; }
   if (!T[S.lang]) S.lang = 'en';
@@ -2214,7 +2217,9 @@ function renderTag(){
 }
 async function onLoaded(f){
   S.file = f; $('#path').value = f.path; $('#fmtRow').hidden = !f.has_loha; S.set.format = 'auto';
-  if (!S.demo){ S.recent = [f.path, ...S.recent.filter(p => p !== f.path)].slice(0, 6); saveSettings(); renderRecent(); }
+  // Dedupe by file name, not just path: the same file copied or moved into another
+  // folder used to show up as two near-identical rows. Newest entry wins.
+  if (!S.demo){ S.recent = [f.path, ...S.recent.filter(p => base(p) !== base(f.path))].slice(0, 6); saveSettings(); renderRecent(); }
   try { S.layers = await api('/api/layers'); } catch(e) { S.layers = null; }
   renderTag(); buildSelects(); $('#preset').value = 'best'; syncCustom(false); buildPills(); setBusy(false); await refreshCurve(); setBusy(false); updateSteps();
   S.lastPh = -1; announce(t('a_say_loaded', {name: f.name || String(f.path || '').split(/[\\/]/).pop(), n: f.layers || 0, size: fmtSize(f.bytes || 0)}));
@@ -2241,8 +2246,14 @@ $('#again').onclick = () => { $('#receipt').hidden = true; };
 // ---------------------------------------------------------------- recents, command line
 function renderRecent(){
   const box = $('#recentBox'); box.hidden = !S.recent.length || !!S.file;
-  $('#recentList').innerHTML = S.recent.map((p, i) => `<button class="rc" type="button" data-i="${i}"><span>${esc(base(p))}<small>${esc(p)}</small></span></button>`).join('');
-  $$('#recentList .rc').forEach(b => b.onclick = () => startLoad(S.recent[+b.dataset.i]));
+  // One compact dropdown replaces the stack of rows: pick a recent file from
+  // the list, and the full path stays available as the option's tooltip.
+  const sel = document.createElement('select');
+  sel.className = 'rcSel';
+  sel.innerHTML = '<option value="-1">Pick a recent file…</option>' +
+    S.recent.map((p, i) => `<option value="${i}" title="${esc(p)}">${esc(base(p))}</option>`).join('');
+  sel.onchange = () => { const i = +sel.value; if (i >= 0) startLoad(S.recent[i]); sel.value = '-1'; };
+  const list = $('#recentList'); list.innerHTML = ''; list.appendChild(sel);
 }
 function cliString(){
   const f = S.file, sp = currentSpec(); if (!f || !sp) return ''; const o = collectOpts(); let a;

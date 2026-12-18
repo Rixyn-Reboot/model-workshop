@@ -47,9 +47,9 @@ production scale:
   350.0 MB with 0.43% error; side by side against the originals, no
   discernible change, the only difference spotted a background flower
   in one section.
-- **Formats.** LoRA and LoHa verified in this build. The engine lists
-  LoKr support, but no LoKr file has been verified yet; LoCon is not
-  supported.
+- **Formats.** LoRA, LoHa and DoHa (LoHa with DoRA scaling) verified in
+  this build. The engine lists LoKr support, but no LoKr file has been
+  verified yet; LoCon is not supported.
 - **Install paths.** The same jobs ran through the system Python and
   through the self-contained bundle inside the release zip; both
   produced verified, re-checked output.
@@ -60,6 +60,11 @@ production scale:
 - **Engine self-checks.** GPU-versus-CPU equality, resilience to
   running out of video memory, and honest reporting of the device
   actually in use.
+- **Environment note.** While producing the comparison panels we found the
+  copy of the base model in ComfyUI's checkpoints folder was damaged -
+  three quarters of its UNet weights were zeros - and renders made from
+  it came out as static. The intact copy from ComfyUI-Shared is in use
+  now; the damaged file is kept beside it as `illustriousXL_v01_corrupt.bak`.
 
 About the hardware, plainly: the PyTorch bundled with this build -
 like the standard Windows install - is a CPU-only build, so every run
@@ -117,56 +122,6 @@ hairstyle and softens the face.
 
 <img src="previews/portrait_seed42_strip.jpg" width="900" alt="Three-panel strip: the original 700 MB portrait of a dark-haired character, the 50 percent shrink at 350 MB, and the 35 percent shrink at 245 MB; the 35 percent panel changes the hairstyle and softens the face">
 
-### A DoHa adapter, shrunk three ways
-
-The panels below use a different file type: a **DoHa** adapter (LoHa with
-DoRA scaling), trained on NoobAI-XL and tested here on Illustrious XL. The
-recipe is the same as the character tests above - one base model, one seed
-(42), one prompt, one sampler (dpmpp_2m / karras, 28 steps, cfg 6.0,
-832x1216) - and only the adapter file changes between panels. Panel 1 has no
-adapter at all.
-
-<img src="previews/doha_4panel.jpg" width="900" alt="Four-panel strip with captions naming the file type: panel 1 no adapter, base model only; panel 2 DoHa (LoHa + DoRA scaling) original, 247 MB; panel 3 DoHa 50 percent precision-halved, 123 MB; panel 4 DoHa 35 percent shrunk, 86 MB. The ornate jeweled circlet from the adapter appears in panels 2 to 4 and its design simplifies by panel 4">
-
-At this seed the 50% and 35% files keep the adapter's character styling - the
-jeweled circlet, the rich goldwork - while the original's closed-eyed pose is
-the first thing to go. By 35% the circlet simplifies to a band with gems, but
-the character still reads as herself. The 50% file halves storage precision
-only; the 35% file also reduces the DoRA vectors, which is why the engine asks
-for an explicit opt-in (`--allow-dora-reduction`) before doing it.
-
-One environment note, plainly: while producing these panels we found the copy
-of the base model in ComfyUI's checkpoints folder was damaged - three quarters
-of its UNet weights were zeros - and renders made from it came out as static.
-The intact copy from ComfyUI-Shared is in use now; the damaged file is kept
-beside it as `illustriousXL_v01_corrupt.bak`.
-
-### The same file at a second seed - and a watercolor panel
-
-Repeating the four-way comparison at seed 777 changes which panel looks
-"wrong", and that is the lesson:
-
-<img src="previews/doha_4panel_seed777.jpg" width="900" alt="Four-panel strip at seed 777 with captions naming the file type: panel 1 no adapter, base model only; panel 2 DoHa (LoHa + DoRA scaling) original, 247 MB, soft watercolor-like bleeding; panels 3 and 4 DoHa 50 percent and 35 percent, crisp, keeping the jeweled circlet and gold collar">
-
-At this seed the full-strength original turns soft and watercolor-like -
-colors bleeding across the hair and straps - while the 50% and 35% files stay
-crisp. At seed 42 the original was crisp but over-ornate and the shrunken
-copies had open eyes. Same file, same settings: the difference is seed luck
-combined with how hard the adapter overshoots.
-
-Overshoot is the key word. A DoHa adds not only fine detail but broad color
-and texture shifts, and at strength 1.0 on a base other than its own (a
-NoobAI-trained file on Illustrious) those broad shifts push too hard. At seed
-777 the overshoot shows up as watercolor bleeding; at seed 42 as extra
-ornamentation. The diagnostic that pins it down - same file, same seed 777,
-strength 0.8 - is crisp again:
-
-<img src="previews/doha_diag_strength08_seed777.jpg" width="420" alt="The same DoHa original at strength 0.8 on seed 777: crisp lines and clean color, no watercolor bleeding">
-
-The shrunken files stay crisp at both seeds because shrinking reduces the
-size of the deltas, so the overshoot shrinks with them. Practical takeaway
-for this file on this base: strength 0.6-0.8 looks best; 1.0 overshoots.
-
 ### The sizes you can reach
 
 The file tested here stores every number at full precision.
@@ -180,14 +135,12 @@ and it says so when you ask instead of guessing.
 
 ## What it looks like
 
-The screenshots below were taken from the real desktop app on Windows,
-with the Sapphire Crown Dark theme on: the state right after launch,
-and the state with a real 700 MB LoHa loaded - layer map, fidelity
-curve and the shrink estimate, all live.
+The screenshot below was taken from the real desktop app on Windows,
+with the Sapphire Crown Dark theme on: the state with a real 700 MB
+LoHa loaded - file card, output size, fidelity and the layer map, all
+live.
 
-![The app right after launch, Sapphire Crown Dark theme](screenshots/app-opened-sapphire-dark.png)
-
-![The app with a real LoHa loaded: layer map, fidelity curve and shrink estimate](screenshots/app-loaded-sapphire-dark.png)
+![The app with a real 700 MB LoHa loaded: file card, output size and fidelity figures, and the layer map](screenshots/app-loaded-godchild.png)
 
 ## Colors, languages and sound
 

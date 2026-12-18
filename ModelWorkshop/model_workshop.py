@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+import hashlib
 import hmac
 import json
 import math
@@ -1093,6 +1094,74 @@ def analyze(ad, device, progress=None, cancel=None, log=None):
     return ad.analysis_info
 
 
+CACHE_VERSION = 1
+
+
+def _cache_dir():
+    """Where per-file analysis caches live, next to the one-instance lock."""
+    if sys.platform == "win32":
+        base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
+        return Path(base) / "ModelWorkshop" / "cache"
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Application Support" / "ModelWorkshop" / "cache"
+    base = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
+    return Path(base) / "ModelWorkshop" / "cache"
+
+
+def _cache_key(src, parts):
+    p = Path(src)
+    st = p.stat()
+    raw = f"{CACHE_VERSION}|{p.resolve()}|{st.st_size}|{st.st_mtime_ns}|{','.join(parts)}"
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:32]
+
+
+def _cache_save(ad, src, parts):
+    """Remember the per-layer math so reopening the same file skips it. Never fatal:
+    a cache problem must never break a load."""
+    try:
+        payload = dict(
+            version=CACHE_VERSION,
+            seconds=ad.analysis_info.get("seconds"),
+            device=ad.analysis_info.get("device"),
+            fallbacks=ad.analysis_info.get("fallbacks"),
+            retries=ad.analysis_info.get("retries"),
+            peak_mb=ad.analysis_info.get("peak_mb"),
+            layers={L.prefix: (L.norm2, {k: (list(v[0]), v[1], v[2]) for k, v in L.opts.items()})
+                    for L in ad.layers},
+        )
+        d = _cache_dir()
+        d.mkdir(parents=True, exist_ok=True)
+        tmp = d / (_cache_key(src, parts) + ".tmp")
+        torch.save(payload, tmp)
+        tmp.replace(d / (_cache_key(src, parts) + ".pt"))
+    except Exception:
+        pass
+
+
+def _cache_load(ad, src, parts):
+    """Return the stored analysis info if every layer matches a stored entry, else None."""
+    try:
+        f = _cache_dir() / (_cache_key(src, parts) + ".pt")
+        if not f.is_file():
+            return None
+        payload = torch.load(f, map_location="cpu", weights_only=False)
+        if payload.get("version") != CACHE_VERSION or len(payload["layers"]) != len(ad.layers):
+            return None
+        for L in ad.layers:
+            ent = payload["layers"].get(L.prefix)
+            if ent is None:
+                return None
+            L.norm2 = ent[0]
+            L.opts = {k: (v[0], v[1], v[2]) for k, v in ent[1].items()}
+        ad.analyzed = True
+        ad.analysis_info = dict(device=payload.get("device", "cpu"), fallbacks=payload.get("fallbacks", 0),
+                                retries=payload.get("retries", 0), peak_mb=payload.get("peak_mb", 0),
+                                seconds=payload.get("seconds", 0.0), cached=True)
+        return ad.analysis_info
+    except Exception:
+        return None
+
+
 # ------------------------------------------------------------ planning / allocation
 def layer_params(L):
     """Number of weights in the layer as stored in the source file."""
@@ -1963,11 +2032,19 @@ class Session:
             dev = pick_device(device)
             for note in ad.notes:
                 log(f"  note: {note}")
-            log(f"Found {len(ad.layers)} layers ({type_label(ad)}). Analyzing on {dev} ...")
-            info = analyze(ad, dev, lambda f, m: prog(0.02 + f * 0.98, m), cancel, log)
+            log(f"Found {len(ad.layers)} layers ({type_label(ad)}).")
+            info = _cache_load(ad, src, parts)
+            if info is None:
+                log(f"Analyzing on {dev} ...")
+                info = analyze(ad, dev, lambda f, m: prog(0.02 + f * 0.98, m), cancel, log)
+                _cache_save(ad, src, parts)
+            else:
+                prog(1.0, "Analysis complete.")
+                log(f"  note: reusing the stored analysis for this file; the math was skipped.")
             self.ad = ad
-            log(f"Analysis complete in {info['seconds']} s on {info['device']}"
-                + (f" ({info['fallbacks']} layer(s) fell back to the CPU)" if info["fallbacks"] else "") + ".")
+            log(f"Analysis ready: {info['seconds']} s of math on {info['device']}"
+                + (f" ({info['fallbacks']} layer(s) fell back to the CPU)" if info["fallbacks"] else "")
+                + (" (from cache)." if info.get("cached") else "."))
 
         self.start("analyze", work)
 
