@@ -136,8 +136,9 @@ live.
 - The color wheel builds your own theme: pick any accent color, choose
   how strong and bright it is, and pick a dark or light base.
 - Ten interface languages: English, Spanish, French, German,
-  Portuguese, Italian, Ukrainian, Japanese, Korean and Chinese. Menus,
-  charts and spoken results all follow the choice.
+  Portuguese, Italian, Ukrainian, Japanese, Korean and Chinese. The
+  whole interface - menus, charts and spoken results - follows the
+  selection.
 - Speech: results read aloud with the system voice; English offline out
   of the box, other languages via voice packs from Windows Settings
   (Time & Language → Speech). Phones use the phone's own voice.
