@@ -77,7 +77,7 @@ the character shots, one panel comes from halving the file without
 cutting its rank, so size damage and structure damage can be told
 apart.
 
-### A character adapter, four ways
+### A character, four sizes
 
 | 🟦 ORIGINAL<br>700 MB | 🟩 50% PRECISION-ONLY<br>350 MB | 🟨 50% RANK-CUT<br>350 MB | 🟥 35% SHRINK<br>245 MB |
 |---|---|---|---|
