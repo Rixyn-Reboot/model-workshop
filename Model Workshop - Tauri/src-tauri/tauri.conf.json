@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Model Workshop - Tauri",
-  "version": "0.1.0",
+  "version": "3.3.1",
   "identifier": "com.rixyx.modelworkshoptauri",
   "build": {
     "frontendDist": "../frontend"

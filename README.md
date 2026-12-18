@@ -249,6 +249,16 @@ analytics and no telemetry.
   in the engine runtime, and verifies the finished zip against the
   sources - a stale zip cannot ship quietly
 
+## Version 3.3.1 highlights
+
+- A stale engine left by a hard-killed app can no longer be inherited:
+  each launch checks the engine it would reuse against the process that
+  spawned it and replaces it when that process is gone
+- The About dialog now shows the real release version instead of a
+  placeholder
+- README pass: shorter hardware note, clearer settings and phone
+  sections, duplicate messages removed
+
 ## Version 3.2 highlights
 
 - Upload temp-folder size cap and cleanup at startup
@@ -257,7 +267,6 @@ analytics and no telemetry.
 - Fidelity chart shows exact size and error on hover
 
 Built with care by Rixyn (github.com/Rixyn-Reboot), with AI assistance
-from Claude and Qwen4. This repository is private for now; a license
-will be chosen before any public release.
+from Claude and Qwen4. Released under the MIT License (see LICENSE).
 
-> Current version: `3.3`
+> Current version: `3.3.1`

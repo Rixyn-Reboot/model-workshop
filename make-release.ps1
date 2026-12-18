@@ -11,7 +11,7 @@
 # The PyInstaller runtime in dist\release\Model Workshop\runtime must
 # already exist (it carries Python + torch and changes rarely); this
 # script only refreshes the exe and the embedded page inside it.
-param([string]$Version = '3.3')
+param([string]$Version = '3.3.1')
 
 $ErrorActionPreference = 'Stop'
 $ws = Split-Path -Parent $MyInvocation.MyCommand.Path
