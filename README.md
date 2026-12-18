@@ -103,7 +103,7 @@ commit - and why this page puts pictures next to them.
 Different subject, same story: 50% keeps the whole scene, 35% keeps
 the idea but smooths the weathering and simplifies the overgrowth.
 
-### A portrait, up close
+### Where the loss shows
 
 The 50% panel stays true to the original; the 35% panel changes the
 hairstyle and softens the face.
