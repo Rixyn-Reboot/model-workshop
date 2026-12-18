@@ -105,8 +105,9 @@ the idea but smooths the weathering and simplifies the overgrowth.
 
 ### Where the loss shows
 
-The 50% panel stays true to the original; the 35% panel changes the
-hairstyle and softens the face.
+The 50% panel stays true to the original. The 35% panel is where the
+loss shows: the hairstyle changes, the face softens, and the lighting
+and overall style no longer match the original.
 
 <img src="previews/portrait_seed42_strip.jpg" width="900" alt="Three-panel strip: the original 700 MB portrait of a dark-haired character, the 50 percent shrink at 350 MB, and the 35 percent shrink at 245 MB; the 35 percent panel changes the hairstyle and softens the face">
 
