@@ -149,21 +149,20 @@ live.
 
 ## Settings and screens
 
-Two screens share one engine: the desktop window, and a phone remote
-with its own portrait-friendly layout. The phone never holds your
-files - it is a remote control, and all processing happens on the PC.
-Settings cover the shrink target or fidelity target, precision,
-refinement level, processing device, output file naming, phone
-access, tray behavior, speech, language, theme and motion. "Remember
-my choices" keeps your preferences between sessions, and "Copy as
-command line" hands you the same job as a command you can paste
-anywhere.
+The desktop window and the phone remote share one engine. The phone
+remote has its own portrait-friendly layout, but it is purely a remote
+control: it never stores files, and all processing happens on the PC.
 
-Closing the desktop window can keep the app alive in the system
-tray instead of exiting: switch "Desktop tray" on in Settings and
-the window just hides - phone access keeps working while it sits
-there - and Quit on the tray icon stops the app and the engine for
-good.
+Settings cover the shrink or fidelity target, precision, refinement
+level, processing device, output file naming, phone access, tray
+behavior, speech, language, theme and motion. "Remember my choices"
+carries your preferences across sessions, and "Copy as command line"
+exports the current job as a command you can paste anywhere.
+
+Closing the desktop window does not have to quit the app. With "Desktop
+tray" enabled in Settings, closing the window hides it, the engine
+keeps running and phone access stays available; "Quit" on the tray
+icon stops the app and the engine completely.
 
 ## Requirements
 
