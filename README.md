@@ -1,6 +1,6 @@
 # Model Workshop
 
-*Shrink AI adapters.*
+*Local AI Adapter Compressor & Optimizer
 
 > **🎨 [Example images below](#shrink-cost-analysis)**
 
