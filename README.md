@@ -191,12 +191,12 @@ From source (opens the browser interface):
 
 The Windows desktop app lives in the "Model Workshop - Tauri" folder.
 
-## Using it from your phone
+## Phone remote
 
-Phone access is off by default. Turn on "Phone access (Wi-Fi)" in
-Settings (Options tab), then scan the QR code the app shows with your
-phone's camera while both devices share the same Wi-Fi. The page is
-protected by a one-time token and is not reachable from the internet.
+Phone access starts off. Switch on "Phone access (Wi-Fi)" in Settings
+(Options tab); the app then shows a QR code. Scan it with your phone's
+camera while both devices share the same Wi-Fi. A one-time token
+protects the page, and the internet cannot reach it.
 
 ## Privacy
 
