@@ -147,7 +147,7 @@ live.
   setting. The fidelity bulbs and the finish celebration can each be
   turned off on their own.
 
-## Settings and screens
+## Interface and settings
 
 The desktop window and the phone remote share one engine. The phone
 remote has its own portrait-friendly layout, but it is purely a remote
