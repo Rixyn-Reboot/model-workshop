@@ -13,8 +13,10 @@
 // a graceful /api/quit request first, a force-kill fallback if it lingers -
 // so nothing runs in the background unexpectedly. With the tray option on,
 // closing the window only hides it (the engine keeps serving the phone) and
-// the tray menu's Quit does the full stop. A still-running engine from an
-// earlier session is reused on the next launch when one is found.
+// the tray menu's Quit does the full stop. A live engine is reused on the
+// next launch only while the app process that spawned it is still running;
+// an orphaned engine (spawner hard-killed) is stopped and replaced, so a
+// fresh launch never inherits a stale engine or session.
 //  * Both engine pipes (stdout/stderr) are drained continuously so the
 //    engine can never block on a full pipe during long jobs.
 
@@ -193,6 +195,35 @@ struct EngineRecord {
     /// Present when the recorded engine was started with --lan.
     #[serde(default)]
     lan_url: Option<String>,
+    /// PID of the app process that spawned this engine. An engine is only
+    /// reusable while that process is still alive, so an app that was
+    /// hard-killed can never leave its engine behind for the next launch to
+    /// inherit (which would hand over a stale session). Old records without
+    /// this field count as dead and get cleaned up.
+    #[serde(default)]
+    app_pid: u32,
+}
+
+/// True if the given process id still exists (handles pid reuse gracefully:
+/// we only need "is some process alive with this id" right after launch).
+fn pid_alive(pid: u32) -> bool {
+    if pid == 0 {
+        return false;
+    }
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn OpenProcess(access: u32, inherit_handle: i32, pid: u32) -> *mut std::ffi::c_void;
+        fn CloseHandle(handle: *mut std::ffi::c_void) -> i32;
+    }
+    const PROCESS_QUERY_LIMITED_INFORMATION: u32 = 0x1000;
+    unsafe {
+        let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
+        if h.is_null() {
+            return false;
+        }
+        CloseHandle(h);
+        true
+    }
 }
 
 fn read_record(path: &str) -> Option<EngineRecord> {
@@ -548,7 +579,7 @@ fn spawn_new_engine(app: tauri::AppHandle, lan: bool) {
                             };
                             write_record(
                                 &pid_file_path(),
-                                &EngineRecord { pid, origin, token, lan_url: None },
+                                &EngineRecord { pid, origin, token, lan_url: None, app_pid: std::process::id() },
                             );
                             origin_seen = true;
                         }
@@ -588,12 +619,16 @@ fn spawn_new_engine(app: tauri::AppHandle, lan: bool) {
 fn spawn_engine(app: tauri::AppHandle) {
     let want_lan = lan_config_enabled();
 
-    // Reuse a live engine recorded by a previous run (jobs keep running, torch
-    // import time is not paid again) - but only if its LAN state matches the
-    // user's preference; otherwise restart it so the two agree.
+    // Reuse a live engine only when the app process that spawned it is still
+    // running (and its LAN state matches the preference). An engine whose
+    // spawner was hard-killed is an orphan: stop it and start a fresh one, so
+    // a new launch can never inherit a stale engine or its session.
     if let Some(rec) = read_record(&pid_file_path()) {
         if probe_engine(&rec.origin, &rec.token) {
-            if rec.lan_url.is_some() == want_lan {
+            if !pid_alive(rec.app_pid) {
+                eprintln!("engine: orphaned instance at {} (spawner pid {} gone) - stopping it", rec.origin, rec.app_pid);
+                kill_engine(&app);
+            } else if rec.lan_url.is_some() == want_lan {
                 eprintln!("engine: reusing existing instance at {}", rec.origin);
                 *app.state::<AppState>().engine.lock().unwrap() = EngineInfo {
                     status: "ready".into(),
@@ -603,9 +638,10 @@ fn spawn_engine(app: tauri::AppHandle) {
                     lan_enabled: want_lan,
                 };
                 return;
+            } else {
+                eprintln!("engine: LAN preference changed - restarting to match");
+                kill_engine(&app);
             }
-            eprintln!("engine: LAN preference changed - restarting to match");
-            kill_engine(&app);
         }
     }
     spawn_new_engine(app, want_lan);
