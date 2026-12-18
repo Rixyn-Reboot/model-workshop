@@ -151,7 +151,7 @@ live.
 
 The desktop window and the phone remote share one engine. The phone
 remote has its own portrait-friendly layout, but it is purely a remote
-control: it never stores files, and all processing happens on the PC.
+control.
 
 Settings cover the shrink or fidelity target, precision, refinement
 level, processing device, output file naming, phone access, tray
@@ -226,9 +226,7 @@ analytics and no telemetry.
 - ModelWorkshop: the engine and the phone-friendly web page
 - mw-a11y-test.mjs, mw-cloudwatch-test.mjs, mw-phone-test.mjs:
   automated tests
-- make-release.ps1: builds the Windows release zip - runs the tests
-  first, rebuilds the exe, refreshes the page embedded in the engine
-  runtime, and verifies the finished zip against the sources
+- make-release.ps1: builds and verifies the Windows release zip
 - stamp-runtime.ps1: stamps the engine source hash into the runtime
   bundle, so the release script can refuse a zip when the engine
   changed after the runtime was built
