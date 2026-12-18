@@ -10,7 +10,7 @@ Model Workshop shrinks and optimizes AI adapter files, including LoRA, LoHa and 
 ## **What is an adapter?**
 A LoRA, LoHa or LoKr file (for example) is a small add-on that customizes an AI model with learned styles, characters, concepts or visual features. It works alongside the base model without changing the original file. Adapter sizes vary depending on how they were trained and stored. Model Workshop shrinks them to a size or fidelity target of your choice, showing exactly what changes and what each reduction costs. No blind compression. No hidden trade-offs. Every result is measured and verified.
 
-## What it does
+## What MW does
 
 - Shrinks an adapter to a size or a quality you choose
 - Shows what each choice costs before you save
