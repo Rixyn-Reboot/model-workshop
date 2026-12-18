@@ -60,11 +60,7 @@ production scale:
 - **Engine self-checks.** GPU-versus-CPU equality, resilience to
   running out of video memory, and honest reporting of the device
   actually in use.
-- **Environment note.** While producing the comparison panels we found the
-  copy of the base model in ComfyUI's checkpoints folder was damaged -
-  three quarters of its UNet weights were zeros - and renders made from
-  it came out as static. The intact copy from ComfyUI-Shared is in use
-  now; the damaged file is kept beside it as `illustriousXL_v01_corrupt.bak`.
+
 
 About the hardware, plainly: the PyTorch bundled with this build -
 like the standard Windows install - is a CPU-only build, so every run
