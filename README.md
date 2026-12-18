@@ -4,11 +4,10 @@
 
 > **🎨 [Example images below](#shrink-cost-analysis)**
 
-Model Workshop trims AI adapter files and measures, honestly and
-exactly, what each trim takes away. The app works entirely on your
-computer. It never uploads your files or sends anything back.
+Model Workshop shrinks and optimizes AI adapter files, including LoRA, LoHa and LoKr, while measuring and showing exactly what each reduction takes away. With precision control, intelligent layer reduction, and verified results, you stay in control of the balance between file size and fidelity. Everything runs entirely on your computer. Your files are never uploaded, shared, or sent anywhere.
+(The attached zip on Civitai is the full source; the ready-made build is on the github release page)
 
-**What is an adapter?**
+## **What is an adapter?**
 A LoRA, LoHa or LoKr file (for example) is a small add-on that customizes an AI model with learned styles, characters, concepts or visual features. It works alongside the base model without changing the original file. Adapter sizes vary depending on how they were trained and stored. Model Workshop shrinks them to a size or fidelity target of your choice, showing exactly what changes and what each reduction costs. No blind compression. No hidden trade-offs. Every result is measured and verified.
 
 ## What it does
