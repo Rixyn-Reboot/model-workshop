@@ -174,25 +174,22 @@ icon stops the app and the engine completely.
 ## How to use it
 
 1. Open Model Workshop and pick your adapter file.
-2. Pick how small you want it, or how good you want it to stay.
-3. Read the numbers before saving: estimated size, fidelity score,
-   and the worst-affected layer.
-4. Save. The file is re-read and checked before the app reports
-   done.
+2. Choose a size or quality target and check the numbers: size,
+   fidelity, worst-affected layer.
+3. Save. The app re-reads and verifies every output before it
+   reports done.
 
 ## How to run it
 
-Self-contained, recommended: download the latest release from this
-repository's Releases page, unzip it, and double-click
-Model Workshop.exe.
+Self-contained: download the zip from Releases, unzip it, and
+double-click Model Workshop.exe.
 
-From source, from the repository folder:
+From source (opens the browser interface):
 
     pip install torch --index-url https://download.pytorch.org/whl/cpu
     python ModelWorkshop/model_workshop.py
 
-That opens the browser interface. The Windows desktop app lives in the
-"Model Workshop - Tauri" folder, built with Rust and Tauri 2.
+The Windows desktop app lives in the "Model Workshop - Tauri" folder.
 
 ## Using it from your phone
 
