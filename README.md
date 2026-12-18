@@ -138,11 +138,9 @@ live.
 - Ten interface languages: English, Spanish, French, German,
   Portuguese, Italian, Ukrainian, Japanese, Korean and Chinese. Menus,
   charts and spoken results all follow the choice.
-- Speech: the app can read results aloud with your system's voice.
-  English works offline out of the box. Other languages need a one-time
-  voice pack: install the voice in Windows Settings under Time &
-  Language, then Speech, and the app picks it up. On a phone it uses
-  the phone's own voice.
+- Speech: results read aloud with the system voice; English offline out
+  of the box, other languages via voice packs from Windows Settings
+  (Time & Language → Speech). Phones use the phone's own voice.
 - Quiet mode: the "No animation" switch turns animations and
   decorations off, and the app also follows the Windows reduced-motion
   setting. The fidelity bulbs and the finish celebration can each be
